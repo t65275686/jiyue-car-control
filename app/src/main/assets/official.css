@@ -1,0 +1,665 @@
+/* 官方风格：全部功能、钥匙管理、发送导航、车辆位置 */
+.allEntry{background:#fff;border:1px solid #eef0f7;border-radius:20px;margin:4px 0 12px;padding:0 16px;min-height:58px;box-shadow:0 4px 18px #27305b0d}
+.allEntry>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.allEntry strong{font-size:15px;color:var(--ink)}
+.allEntry small{font-size:11px;color:var(--dim);font-weight:400}
+.allPanel{padding:2px 0 12px}
+.allSection{margin:4px 0 16px}
+.allSectionTitle{font-size:13px;font-weight:700;color:#5b5d70;margin:0 0 9px 2px;letter-spacing:.2px}
+.allGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.allTile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-height:102px;padding:13px 6px 10px;border:1px solid #eef0f7;border-radius:18px;background:linear-gradient(180deg,#fff,#fafbff);color:var(--ink);box-shadow:0 3px 12px #27305b0a;font-size:13px;line-height:1.25;text-align:center}
+.allTile:active{transform:scale(.97);background:#f5f1ff}
+.allIcon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#f1edff,#e7e2ff);font-size:22px;line-height:1}
+.allTile strong{font-size:13px;font-weight:600}
+.allTile small{font-size:10px;color:var(--dim);font-weight:400}
+.keyPanel{padding:2px 0 12px}
+.keyTabs{display:flex;gap:6px;padding:4px;border-radius:15px;background:#f2f0fa;margin:0 0 13px}
+.keyTabs button{flex:1;border:none;background:transparent;border-radius:12px;padding:10px 4px;font-size:13px;color:#7a778d;font-weight:500}
+.keyTabs button.on{background:#fff;color:#5c35d4;font-weight:700;box-shadow:0 2px 8px #35225a18}
+.keyCard{background:#fff;border:1px solid #eef0f7;border-radius:18px;padding:13px 14px;margin:0 0 11px;box-shadow:0 3px 14px #27305b0b}
+.keyCardTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px}
+.keyCardTitle strong{font-size:15px;font-weight:700}
+.keyCardTitle small{font-size:11px;color:var(--dim);font-weight:400}
+.keyRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f1f1f7;font-size:13px;color:#545569}
+.keyRow:last-child{border-bottom:none;padding-bottom:0}
+.keyRow>span:first-child{flex:0 0 auto}
+.keyRow>b,.keyRow>.keyVal{font-weight:500;color:var(--ink);text-align:right;word-break:break-all}
+.keySwitch{flex:0 0 auto;position:relative;width:46px;height:27px;border:none;border-radius:999px;background:#d9d8e6;padding:0;transition:background .18s}
+.keySwitch::after{content:'';position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #2e285633;transition:transform .18s}
+.keySwitch.on{background:#7650e8}
+.keySwitch.on::after{transform:translateX(19px)}
+.keySwitch:disabled{opacity:.45}
+.keyPill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:600;background:#f1edff;color:#6543d4;white-space:nowrap}
+.keyPill.on{background:#e8f8ef;color:#21834a}
+.keyPill.off{background:#f0f1f5;color:#7e8090}
+.keyPill.warn{background:#fff4e5;color:#b06a00}
+.keyActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.keyBtn{border:none;border-radius:13px;padding:9px 12px;background:#f1edff;color:#6040cf;font-size:13px;font-weight:600;line-height:1.25}
+.keyBtn.primary{background:linear-gradient(135deg,#8057ef,#6340d9);color:#fff}
+.keyBtn.danger{background:#fff0f1;color:#c6404d}
+.keyBtn.small{padding:6px 10px;border-radius:11px;font-size:12px}
+.keyBtn:disabled{opacity:.45}
+.keyNote{font-size:12px!important;line-height:1.65!important;color:var(--dim);margin:7px 2px}
+.keyMsg{font-size:13px!important;line-height:1.6!important;color:#5e3fd0;background:#f4f0ff;border-radius:12px;padding:9px 11px;margin:9px 0}
+.keyErr{font-size:12px!important;color:#b33943;background:#fff2f3;border-radius:12px;padding:8px 11px;margin:9px 0}
+.keyItem{background:#fff;border:1px solid #eef0f7;border-radius:18px;padding:12px 14px;margin:0 0 10px;box-shadow:0 3px 14px #27305b0b}
+.keyItemHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.keyItemName{display:flex;align-items:center;gap:9px;min-width:0}
+.keyItemIcon{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#f1edff,#e6e0ff);font-size:19px}
+.keyItemName strong{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.keyItemName small{font-size:11px;color:var(--dim);display:block}
+.keyItemActions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}
+.keyPending{border:1px solid #f0d4d8;background:#fff7f7;border-radius:16px;padding:11px 13px;margin:10px 0;font-size:13px;color:#7c2c36}
+.keyPending p{margin:0 0 8px;font-size:13px!important;line-height:1.55!important}
+.keyEmpty{text-align:center;padding:25px 14px;color:var(--dim);background:#fafaff;border:1px dashed #e4e2ef;border-radius:18px;margin:6px 0 11px}
+.keyEmpty b{display:block;color:#55556b;font-size:14px;margin-bottom:4px}
+.keyEmpty small{font-size:12px;line-height:1.6}
+.keySubhead{font-size:12px;font-weight:700;color:#77798c;margin:15px 2px 7px;letter-spacing:.2px}
+.navPanel{padding:2px 0 12px}
+.navSearch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e8e7f2;border-radius:17px;padding:6px 7px 6px 14px;box-shadow:0 4px 16px #27305b0c;margin:0 0 11px}
+.navSearch input{flex:1;min-width:0;height:42px;padding:0;border:none;background:transparent;font-size:15px;color:var(--ink);outline:none}
+.navSearch button{border:none;border-radius:13px;padding:10px 14px;background:linear-gradient(135deg,#8057ef,#6340d9);color:#fff;font-size:13px;font-weight:600}
+.navSearch button:disabled{opacity:.55}
+.navMap{position:relative;height:154px;overflow:hidden;border-radius:20px;margin:0 0 12px;background:linear-gradient(135deg,#dfe8f4,#eef3fa 45%,#e6eef5);border:1px solid #e5ebf4}
+.navMap::before{content:'';position:absolute;inset:-30%;background:repeating-linear-gradient(25deg,transparent 0 34px,#ffffffb8 35px 39px,transparent 40px 79px),repeating-linear-gradient(115deg,transparent 0 61px,#ffffff9e 62px 66px,transparent 67px 119px);transform:rotate(-8deg)}
+.navMap::after{content:'';position:absolute;left:-10%;right:-10%;top:54%;height:15px;background:#c9d8ecb0;transform:rotate(-8deg);box-shadow:0 -48px 0 #d5e2f3a8}
+.navMapLabel{position:absolute;left:13px;top:12px;z-index:2;display:flex;flex-direction:column;gap:2px;background:#ffffffdd;border-radius:12px;padding:8px 11px;backdrop-filter:blur(4px);font-size:11px;color:#5f6a80}
+.navMapLabel b{font-size:13px;color:#2f354a}
+.navPin{position:absolute;z-index:2;left:50%;top:48%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 4px 14px #26355a33;color:#6d42e0;font-size:20px}
+.navPin::after{content:'';position:absolute;bottom:-6px;left:50%;width:9px;height:9px;background:#fff;transform:translateX(-50%) rotate(45deg);z-index:-1}
+.navHint{font-size:12px!important;line-height:1.6!important;color:var(--dim);margin:4px 2px 10px}
+.navResult{background:#fff;border:1px solid #eef0f7;border-radius:16px;padding:11px 12px;margin:0 0 8px;box-shadow:0 2px 10px #27305b08}
+.navResultMain{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.navResultName{min-width:0}
+.navResultName strong{font-size:14px;display:block;line-height:1.4}
+.navResultName small{font-size:12px;color:var(--dim);display:block;line-height:1.45;margin-top:2px}
+.navResultDist{font-size:11px;color:#888aa0;white-space:nowrap;padding-top:2px}
+.navResultActions{display:flex;gap:7px;margin-top:9px}
+.navHistoryTitle{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 7px;font-size:12px;font-weight:700;color:#77798c}
+.navHistoryTitle button{border:none;background:transparent;color:#8260df;font-size:12px;font-weight:500;padding:3px 0}
+.navEmpty{background:#fafaff;border:1px dashed #e2e0ee;border-radius:17px;padding:20px 14px;text-align:center;color:var(--dim);font-size:12px;line-height:1.65}
+.navEmpty b{display:block;color:#55566c;font-size:14px;margin-bottom:4px}
+.navMsg{font-size:13px!important;line-height:1.6!important;color:#5e3fd0;background:#f4f0ff;border-radius:12px;padding:9px 11px;margin:9px 0}
+.locPanel{padding:2px 0 12px}
+.locMap{position:relative;height:180px;border-radius:21px;overflow:hidden;border:1px solid #e5ebf4;margin:0 0 11px;background:linear-gradient(135deg,#dbe7f3,#eef4fa 48%,#e3edf5)}
+.locMap::before{content:'';position:absolute;inset:-35%;background:repeating-linear-gradient(28deg,transparent 0 37px,#ffffffc2 38px 43px,transparent 44px 86px),repeating-linear-gradient(118deg,transparent 0 68px,#ffffffb4 69px 74px,transparent 75px 130px);transform:rotate(-10deg)}
+.locMap::after{content:'';position:absolute;left:-15%;right:-15%;top:53%;height:18px;background:#bfd3e9a6;transform:rotate(-10deg);box-shadow:0 -50px 0 #cfe0f2a0}
+.locMapTop{position:absolute;z-index:2;left:13px;top:12px;right:13px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.locMapChip{background:#ffffffd9;backdrop-filter:blur(4px);border-radius:12px;padding:7px 10px;font-size:11px;color:#5f6a80;line-height:1.45}
+.locMapChip b{display:block;font-size:13px;color:#2f354a}
+.locMapPin{position:absolute;z-index:2;left:50%;top:53%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 4px 14px #26355a33;font-size:21px;color:#6d42e0}
+.locMapPin::after{content:'';position:absolute;bottom:-5px;left:50%;width:9px;height:9px;background:#fff;transform:translateX(-50%) rotate(45deg);z-index:-1}
+.locMap .locRefresh{position:absolute;z-index:3;right:11px;bottom:11px;border:none;border-radius:12px;padding:8px 11px;background:#ffffffdd;color:#5e41c7;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.locActions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin:0 0 11px}
+.locActions .keyBtn{padding:12px 8px;font-size:13px}
+.locFind{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.locSection{background:#fff;border:1px solid #eef0f7;border-radius:18px;padding:12px 13px;margin:0 0 11px;box-shadow:0 3px 14px #27305b0b}
+.locSectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:700;margin:0 0 8px}
+.locSectionTitle small{font-size:11px;color:var(--dim);font-weight:400}
+.locPhotos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.locPhoto{position:relative;border-radius:13px;overflow:hidden;background:#eef0f7;aspect-ratio:4/3}
+.locPhoto img{display:block;width:100%;height:100%;object-fit:cover}
+.locPhoto span{position:absolute;left:6px;bottom:6px;right:6px;padding:3px 5px;border-radius:6px;background:#161a2bb0;color:#fff;font-size:10px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.locPhotoEmpty{grid-column:1/-1;text-align:center;color:var(--dim);font-size:12px;padding:16px 8px;background:#fafaff;border-radius:12px}
+.locSpace{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #f1f1f7;font-size:13px;color:#545569}
+.locSpace:last-child{border-bottom:none}
+.locSpace b{color:var(--ink);font-weight:600;word-break:break-all;text-align:right}
+.locSpaceEdit{display:flex;gap:7px;margin-top:8px;align-items:center}
+.locSpaceEdit input{flex:1;min-width:0;height:39px;border-radius:11px;padding:0 11px;font-size:13px;background:#f7f7fc}
+.locSpaceEdit button{border:none;border-radius:11px;padding:10px 12px;font-size:12px;font-weight:600;background:#eee9ff;color:#6040cf}
+.locPrivacyRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f1f1f7}
+.locPrivacyRow:last-child{border-bottom:none}
+.locPrivacyRow strong{display:block;font-size:13px;font-weight:600}
+.locPrivacyRow small{display:block;font-size:11px;color:var(--dim);line-height:1.45;margin-top:2px}
+.locMsg{font-size:12px!important;line-height:1.6!important;color:#5e3fd0;background:#f4f0ff;border-radius:12px;padding:8px 10px;margin:8px 0}
+.locErr{font-size:12px!important;line-height:1.6!important;color:#b33943;background:#fff2f3;border-radius:12px;padding:8px 10px;margin:8px 0}
+.locEmpty{text-align:center;color:var(--dim);font-size:12px;line-height:1.65;padding:12px 6px}
+.locCoords{font-size:11px!important;line-height:1.55!important;color:#6a7186;margin:0 2px 9px}
+@media(max-width:345px){.allGrid{gap:7px}.allTile{min-height:96px;padding:10px 4px}.keyBtn{padding:8px 10px}.keyTabs button{font-size:12px}}
+
+/* ---------- 应用内地图（高德瓦片） ---------- */
+.mapView{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#dfe7ef}
+.mapView:active{cursor:grabbing}
+.locMap.mapView::before,.locMap.mapView::after,.navMap.mapView::before,.navMap.mapView::after{content:none}
+.mapStage{position:absolute;inset:0;overflow:hidden;z-index:0}
+.mapTile{position:absolute;width:256px;height:256px;max-width:none;border:0;pointer-events:none;user-select:none;-webkit-user-drag:none;background:#e8edf2}
+.mapPin{position:absolute;z-index:3;transform:translate(-50%,-90%);font-size:28px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 4px #0006)}
+.mapCtl{position:absolute;z-index:4;right:9px;bottom:10px;display:flex;flex-direction:column;gap:5px}
+.mapCtlBtn{width:30px;height:30px;padding:0;border:1px solid #e3e6ef;border-radius:9px;background:#fffffff0;color:#3d4460;font-size:15px;line-height:1;font-weight:600;box-shadow:0 2px 8px #27305b1f}
+.mapCtlBtn.mapLayerBtn{font-size:10px}
+.mapCtlBtn.mapHereBtn{font-size:16px}
+.mapAttr{position:absolute;z-index:3;left:6px;bottom:3px;max-width:140px;padding:1px 4px;border-radius:4px;background:#ffffffb8;color:#4a5168;font-size:9px;line-height:1.4;pointer-events:none}
+
+/* ---------- UWB 电量 / 添加 ---------- */
+.keyCharge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:6px 2px 0;padding:7px 10px;border-radius:10px;background:#f4f2ff;font-size:12px;line-height:1.55;color:#514b76}
+.keyCharge b{font-size:12px}
+.keyCharge.ok{background:#eefaf2;color:#25693f}
+.keyCharge.low{background:#fff6e6;color:#8a5a17}
+.keyCharge.err{background:#fff2f3;color:#b33943}
+.keyStudy{display:flex;flex-direction:column;gap:6px;margin:8px 0;padding:9px 11px;border-radius:12px;background:#f4f0ff;color:#4e3b9e;font-size:12px;line-height:1.6}
+.keyStudy strong{font-size:13px}
+.keyStudy.ok{background:#eefaf2;color:#25693f}
+.keyStudy.err{background:#fff2f3;color:#b33943}
+
+.locPhoto img.locPhotoRot{transform:rotate(-90deg) scale(1.33333)}
+
+/* 官方 drawable 图标（0.33.3）：全部功能格与钥匙 Tab */
+.allIcon img{display:block;width:30px;height:30px;object-fit:contain;pointer-events:none}
+.keyTabs button{display:flex;align-items:center;justify-content:center;gap:4px}
+.keyTabIcon{display:block;flex:0 0 auto;width:18px;height:18px;object-fit:contain}
+.keyItemIcon img{display:block;width:24px;height:24px;object-fit:contain}
+
+/* ---------- 0.33.4：官方紫主题 + 车模地图版车辆位置 ---------- */
+#shade:is([data-panel=location],[data-panel=find]) .sheet{background:linear-gradient(180deg,#e9e0ff 0%,#f4efff 30%,#fbf9ff 58%,#fff 100%)}
+#shade:is([data-panel=all],[data-panel=key],[data-panel=nav]) .sheet{background:linear-gradient(180deg,#f0eaff 0%,#fbfaff 40%,#fff 100%)}
+.locPanel{padding:0 0 14px}
+.locPanel .locMap{height:232px;border-radius:24px;border:1px solid #e4dcff;margin:0 0 10px;background:linear-gradient(135deg,#e9e2ff,#f6f2ff 48%,#eee7ff);box-shadow:0 10px 24px #7d33ff22}
+.locMap.mapView::before,.locMap.mapView::after{content:none}
+.locPanel .locMapTop{align-items:center;left:12px;right:12px;top:12px}
+.locPanel .locMapChip{background:#ffffffeb;border:1px solid #fff;border-radius:14px;padding:7px 10px;box-shadow:0 4px 12px #5b3fd01a;color:#656277}
+.locPanel .locMapChip b{color:#49465c;font-size:12px}
+.locPanel .locMapChip span{font-size:11px}
+.mapView{background:#e9e4f7}
+.mapTile{background:#ece7f8}
+.mapPin.mapCar{width:36px;height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 4px 5px #2a205040);z-index:3;font-size:0}
+.locMap .locRefresh{position:static;right:auto;bottom:auto;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;padding:0;border-radius:50%;background:#fff;border:1px solid #ece6ff;color:#5b3fd0;font-size:0;box-shadow:0 4px 12px #5b3fd026;backdrop-filter:none}
+.locRefresh img{display:block;width:20px;height:20px;object-fit:contain}
+.locMap .mapCtlBtn{width:32px;height:32px;border-radius:12px;border:1px solid #e9e3fb;background:#ffffffee;color:#5b3fd0;font-weight:600;box-shadow:0 4px 12px #3c2a8a1f}
+.locMap .mapCtlBtn.mapLayerBtn{font-size:10px}
+.locMap .mapCtlBtn.mapHereBtn{font-size:16px}
+.locCard{background:#ffffffe0;border:1px solid #fff;border-radius:22px;padding:13px 14px 12px;margin:0 0 11px;box-shadow:0 10px 24px #7d33ff1a}
+.locKicker{display:flex;align-items:center;gap:6px;color:#656277;font-size:12px;line-height:1}
+.locKickerArt{display:block;height:15px;width:auto;object-fit:contain;opacity:.9}
+.locHeadRow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:7px}
+.locHeadText{min-width:0;flex:1}
+.locTitle{margin:0;font-size:20px;line-height:1.3;font-weight:800;color:#141223;letter-spacing:.2px;word-break:break-word}
+.locSub{margin:4px 0 0;font-size:12px;line-height:1.5;color:#656277;word-break:break-word}
+.locQuicks{display:flex;gap:10px;flex:0 0 auto}
+.locQuick{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:transparent;padding:0;color:#49465c;font-size:10px;line-height:1.2;font-weight:500}
+.locQuick img{display:block;width:44px;height:44px;object-fit:contain}
+.locQuick:disabled{opacity:.4}
+.locPanel .locSection{background:#ffffffe0;border:1px solid #fff;border-radius:22px;box-shadow:0 8px 20px #7d33ff14;padding:13px 14px;margin:0 0 11px}
+.locPhotoRight{display:inline-flex;align-items:center;gap:4px}
+.locIconBtn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:none;border-radius:50%;background:#f1ecff}
+.locIconBtn img{display:block;width:18px;height:18px;object-fit:contain}
+.locPanel .locPhotos{gap:8px}
+.locPhoto{aspect-ratio:16/9;border-radius:14px;background:#eee8fb}
+.locPhoto img{display:block;width:100%;height:100%;object-fit:cover}
+.locPhoto img.locPhotoRot{transform:rotate(-90deg) scale(1.78)}
+.locPhoto span{left:0;right:0;bottom:0;padding:14px 8px 5px;border-radius:0;background:linear-gradient(180deg,transparent,#000000a0);color:#fff;font-size:10px;line-height:1.3}
+.locSpace{display:flex;align-items:center;justify-content:flex-start;gap:6px;min-height:34px;padding:0;border-bottom:none;color:#656277;font-size:13px}
+.locSpace b{color:#141223;font-weight:700;text-align:left}
+.locSpaceHint{width:16px;height:16px;object-fit:contain;opacity:.7;flex:0 0 auto}
+.locPanel .locFind{display:flex;gap:7px;flex-wrap:wrap;margin:0}
+.locPanel .locFind .keyBtn{flex:1;min-width:84px;padding:10px 8px;border-radius:14px;background:#f4f0ff;color:#5b3fd0;font-size:13px}
+.locPanel .locSpaceEdit input{background:#f7f4ff}
+.locPanel .keyNote{color:#7d7891}
+/* 官方 3.4.0 胎压视图（fragment_poc_vehicle_tyre）：纯白页、俯视车图、四轮黄/红告警与引线标注。 */
+#shade[data-panel=tyre] .sheet{background:#fff;overflow-y:auto;overflow-x:hidden;width:100%;min-width:0;max-width:100%}
+#shade[data-panel=tyre] #sheetTitle:after{content:'/ STATE';font:11px JD,sans-serif;letter-spacing:2px;color:#898796;margin-left:16px}
+.tyreV3{padding:0 0 12px}
+.tyreFit{position:relative;display:flex;justify-content:center;padding:4px 0 8px;overflow:visible}
+.tyreCanvas{position:relative;width:clamp(112px,42vw,168px);aspect-ratio:567/1209}
+.tyreCar{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.tyreWheel{position:absolute;width:12.17%;height:15.3%;object-fit:contain;pointer-events:none}
+.tyreWheel.fl,.tyreWheel.rl{transform:rotate(180deg)}
+.tyreWheel.fl,.tyreWheel.fr{top:3.89%}
+.tyreWheel.rl,.tyreWheel.rr{bottom:4.14%}
+.tyreWheel.fl,.tyreWheel.rl{left:2.12%}
+.tyreWheel.fr,.tyreWheel.rr{right:2.12%}
+.tyreArrow{position:absolute;object-fit:contain;pointer-events:none}
+.tyreArrow.fl,.tyreArrow.rl{transform:scaleX(-1)}
+.tyreArrow.fl{left:-41.80%;top:2.27%;width:44.62%;height:19.02%}
+.tyreArrow.fr{left:95.50%;top:2.27%;width:44.62%;height:19.02%}
+.tyreArrow.rl{left:-40.74%;top:79.20%;width:46.21%;height:19.27%}
+.tyreArrow.rr{left:94.53%;top:79.20%;width:46.21%;height:19.27%}
+.tyreInfo{position:absolute;top:0;bottom:0;width:66px;line-height:1.25;white-space:nowrap;pointer-events:none}
+.tyreInfo.fl,.tyreInfo.rl{right:115.7%;text-align:right}
+.tyreInfo.fr,.tyreInfo.rr{left:114.02%;text-align:left}
+.tyreInfo .tyrePressure,.tyreInfo .tyreTemp{position:absolute;left:0;right:0}
+.tyreInfo .tyrePressure{font-size:clamp(14px,4vw,16px);line-height:1.25;font-weight:400;color:#141223}
+.tyreInfo .tyreTemp{font-size:12px;line-height:1.25;font-weight:400;color:#848197}
+.tyreInfo.fl .tyrePressure,.tyreInfo.fr .tyrePressure{top:5.25%}
+.tyreInfo.fl .tyreTemp,.tyreInfo.fr .tyreTemp{bottom:82.42%}
+.tyreInfo.rl .tyrePressure,.tyreInfo.rr .tyrePressure{top:82.17%}
+.tyreInfo.rl .tyreTemp,.tyreInfo.rr .tyreTemp{bottom:5.25%}
+.tyreInfo .warn{color:#f7992d}
+.tyreInfo .danger{color:#ff4d63}
+.tyreStamp{display:block;text-align:center;color:#656277;font-size:12px;line-height:1.5;margin:2px 0 14px}
+.tyreFoot .line{min-height:44px;border-color:#26141223;font-size:13px;color:#656277}
+.tyreFoot .line b{color:#141223}
+.tyreFoot p{margin:0;color:#848197;font-size:13px;text-align:center;padding:8px 0}
+/* ---------- 0.33.9 官方风格：首页入口 / 钥匙管理 / 发送导航 / 泊车助手 ---------- */
+.officialEntry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 4px 12px;margin:0 0 12px;border-radius:22px}
+.officialEntry button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:70px;padding:6px 2px;border:0;border-radius:16px;background:transparent;color:#141223}
+.officialEntry button:active{background:#f4f1ff}
+.officialEntry img{display:block;width:30px;height:30px;object-fit:contain;pointer-events:none}
+.officialEntry strong{font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap}
+.keyOfficial .sheet,.keyOfficial{color:#141223}
+#shade[data-panel=key] .sheet,#shade[data-panel=park] .sheet,#shade[data-panel=nav] .sheet{background:linear-gradient(180deg,#ede4ff 0,#f6f0ff 22%,#fdfbff 52%,#fff 100%);max-height:96%;min-height:86%;border-radius:28px 28px 0 0;padding:6px 16px 26px}
+#shade:is([data-panel=key],[data-panel=park],[data-panel=nav]) .sheet>.handle{display:none}
+#shade:is([data-panel=key],[data-panel=park],[data-panel=nav]) .sheet>.sectionTitle{display:none!important}
+#shade[data-panel=key]{background:#1a162a66}
+.keyTop{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;margin:2px 0 4px}
+.keyBack,.navBack{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#ffffffcc;box-shadow:0 2px 10px #49317c1a}
+.keyBack img,.navBack img{display:block;width:22px;height:22px;object-fit:contain;pointer-events:none;max-width:none;flex:0 0 auto}
+.keyBack img{width:22px!important;height:22px!important}
+.keyGuide{padding:8px 4px;border:0;background:transparent;color:#656277;font-size:13px;font-weight:500}
+.keyHero{display:flex;align-items:flex-end;justify-content:space-between;margin:2px 4px 12px}
+.keyHero h2{margin:0;font-size:30px;line-height:1.15;font-weight:650;letter-spacing:.5px;color:#141223}
+.keyHeroTag{font-size:12px;letter-spacing:1px;color:#8b88a0;transform:translateY(-3px)}
+.keyOfficial .keyTabs{display:flex;align-items:center;justify-content:flex-start;gap:22px;padding:2px 4px 10px;margin:0 0 10px;background:transparent;border-radius:0;box-shadow:none;overflow-x:auto}
+.keyOfficial .keyTabs button{display:flex;align-items:center;gap:5px;flex:0 0 auto;padding:6px 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#6b6a7a;font-size:15px;font-weight:500;white-space:nowrap}
+.keyOfficial .keyTabs button.on{background:transparent;box-shadow:none;color:#141223;font-size:19px;font-weight:700}
+.keyOfficial .keyTabIcon{display:block;width:17px;height:17px;flex:0 0 auto;object-fit:contain}
+.keyOfficial .keyMsg{border-radius:12px;margin:8px 2px}
+.keyOfficial .keyErr{border-radius:12px;margin:8px 2px}
+.keyCard{border-radius:24px;background:#fff;box-shadow:0 4px 18px #49317c12;padding:18px;margin:0 0 12px}
+.keyHeroCard{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:112px;position:relative}
+.keyHeroText{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.keyHeroText strong{font-size:17px;font-weight:650;color:#141223;line-height:1.3;overflow-wrap:anywhere}
+.keyHeroText small{font-size:12px;color:#656277}
+.keyState{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#656277;margin-top:2px}
+.keyState.on{color:#2e8a52}
+.keyState.warn{color:#b7791f}
+.keyDot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b9b6c8;flex:0 0 auto}
+.keyState.on .keyDot{background:#38b066}
+.keyState.warn .keyDot{background:#e0a030}
+.keyHeroArt{display:block;width:76px;height:76px;flex:0 0 auto;object-fit:contain;pointer-events:none}
+.keyHeroBtn{border-radius:999px;padding:9px 18px;background:#141223;color:#fff;font-size:13px;font-weight:600;border:0;box-shadow:none;align-self:flex-start;margin-top:4px}
+.keyDetailCard{padding:6px 18px 14px}
+.keyOfficial .keyRow{padding:13px 0;border-bottom:1px solid #f0eef6;font-size:13px}
+.keyOfficial .keyRow:last-of-type{border-bottom:0}
+.keySwitchRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #f0eef6}
+.keySwitchRow strong{display:block;font-size:14px;font-weight:600;color:#141223;line-height:1.4}
+.keySwitchRow small{display:block;font-size:11px;color:#848197;line-height:1.45;margin-top:2px}
+.keySwitchRow .keySwitch{flex:0 0 auto}
+.keyOfficial .keyNote{font-size:12px;color:#848197;line-height:1.6;margin:8px 2px;text-align:left}
+.keyActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px 0 2px}
+.keyActions.keyWide{flex-direction:column}
+.keyActions.keyWide .keyBtn{width:100%}
+.keyOfficial .keyBtn{border-radius:999px;min-height:42px;padding:10px 18px;font-size:14px;font-weight:600;border:1px solid transparent}
+.keyOfficial .keyBtn.outline{background:#fff;color:#141223;border:1px solid #141223}
+.keyOfficial .keyBtn.primary{background:#141223;color:#fff;border-color:#141223}
+.keyOfficial .keyBtn.small{min-height:34px;padding:7px 14px;font-size:12px}
+.keyOfficial .keyBtn.danger{background:#fff2f3;color:#b33943;border-color:#f8dfe2}
+.keyOfficial .keyBtn:disabled{opacity:.45}
+.keyOfficial .keyTabs+.keyActions{margin-top:-2px;margin-bottom:8px;justify-content:flex-start}
+.keySubhead{margin:18px 4px 8px;font-size:14px;font-weight:650;color:#141223}
+.keyOfficial .keySwitch{border-radius:999px}
+.keyDeviceCard{padding:18px 18px 8px;border-radius:24px;margin:0 0 12px;display:block;position:relative}
+.keyDeviceTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:6px}
+.keyDeviceInfo{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.keyDeviceInfo strong{font-size:17px;font-weight:650;line-height:1.35;color:#141223;overflow-wrap:anywhere}
+.keyDeviceSn{font-size:12px;letter-spacing:.3px;color:#848197;line-height:1.4}
+.keyDeviceArt{display:block;width:104px;height:104px;flex:0 0 auto;object-fit:contain;margin:-8px -6px 0 0;pointer-events:none}
+.keyOfficial .keyDeviceCard>.keyItem{border:0;background:transparent;border-radius:0;padding:0;margin:0}
+.keyOfficial .keyDeviceCard .keySwitchRow{border-top:1px solid #f0eef6}
+.keyFobRow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #f0eef6;border-radius:0;padding:14px 0;min-height:0;box-shadow:none;color:#141223}
+.keyFobText{min-width:0;flex:1}
+.keyFobText strong{display:block;font-size:14px;font-weight:600;line-height:1.4}
+.keyFobText small{display:block;font-size:11px;color:#848197;line-height:1.45;margin-top:2px}
+.keyFobArrow{display:block;width:16px;height:16px;flex:0 0 auto;object-fit:contain;opacity:.65;pointer-events:none}
+.keyVersionRow{padding:12px 0 14px;border-top:1px solid #f0eef6}
+.keyVersionRow strong{display:block;font-size:14px;font-weight:600;color:#141223;line-height:1.45}
+.keyVersionRow small{display:block;font-size:11px;color:#848197;line-height:1.45;margin-top:2px}
+.keyItemActions{display:flex;gap:8px;padding:2px 0 10px}
+.keyOfficial .keyCharge{margin:0 0 10px;border-radius:12px;padding:10px 12px}
+.keyOfficial .keyStudy{margin:0 0 12px;border-radius:16px;padding:12px 14px}
+.keyOfficial .keyItem{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 2px 10px #49317c0d;border:0}
+.keyOfficial .keyItem .keyItemIcon{background:#f4f1ff;border-radius:12px}
+.keyOfficial .keyItem .keyBtn.danger{border-color:transparent}
+/* 泊车助手 */
+.parkOfficial{margin:0;padding:0;border:0}
+.parkOfficial .parkHead{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px}
+.parkOfficial .parkHead h3{margin:0;font-size:28px;font-weight:650;color:#141223;letter-spacing:.4px}
+.parkOfficial .parkHead small{font-size:12px;color:#656277}
+.parkArt{position:relative;border-radius:24px;background:linear-gradient(150deg,#ede4ff,#f8f4ff 55%,#fff);box-shadow:0 4px 18px #49317c12;padding:14px 14px 10px;margin:0 0 12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.parkCarArt{display:block;width:150px;height:auto;max-width:52%;object-fit:contain;pointer-events:none}
+.parkOfficial .parkStatus{width:100%;margin:8px 0 2px;border-radius:16px;background:#ffffffcc;color:#5a3fc4;font-size:13px;line-height:1.5;padding:11px 13px;text-align:center}
+.parkOfficial .parkStatus.ok{background:#eefaf2;color:#1c7a45}
+.parkOfficial .parkStatus.fail{background:#fff1ef;color:#b23a2c}
+.parkOfficial .parkWarn{font-size:12px;line-height:1.6;color:#8a6a3a;background:#fff8ec;border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.parkOfficial .parkH{margin:14px 4px 8px;font-size:14px;font-weight:650;color:#141223}
+.parkOfficial .parkGrid{display:grid;gap:9px;margin:0 0 10px}
+.parkOfficial .parkCtl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.parkOfficial .parkDirs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.parkOfficial .parkBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:62px;padding:10px 6px;border:1px solid #eceaf5;border-radius:18px;background:#fff;color:#141223;font-size:14px;font-weight:600;box-shadow:0 2px 10px #49317c0f;line-height:1.25}
+.parkOfficial .parkBtn:disabled{opacity:.42}
+.parkOfficial .parkBtn.primary{background:#141223;border-color:#141223;color:#fff}
+.parkOfficial .parkIcon{display:block;width:36px;height:36px;object-fit:contain;pointer-events:none}
+.parkOfficial .parkBtn span{display:block;white-space:nowrap}
+.parkOfficial .keyNote{text-align:left}
+/* 发送导航 */
+.navPanel{padding:2px 2px 12px}
+.navPanel .navTop{justify-content:flex-start;gap:8px}
+.navPanel .navSearch{flex:1;min-width:0;margin:0;padding:0 4px 0 16px;border:0;border-radius:999px;background:#f1f0f8;box-shadow:none;min-height:46px}
+.navPanel .navSearch input{height:44px;font-size:14px;color:#141223}
+.navPanel .navSearch input::placeholder{color:#848197}
+.navPanel .navSearch button{padding:9px 8px;border-radius:0;background:transparent;color:#7d4bea;font-size:15px;font-weight:600;box-shadow:none}
+.navPanel .navMap{border-radius:22px;margin-bottom:12px;height:172px}
+.navPanel .navMapLabel{top:12px;left:12px;border-radius:14px;background:#ffffffd9;color:#656277}
+.navPanel .navResult{background:transparent;border:0;border-bottom:1px solid #ececf4;border-radius:0;box-shadow:none;padding:14px 2px;margin:0}
+.navPanel .navResultName strong{font-size:16px;color:#141223}
+.navPanel .navResultName small{color:#848197}
+.navPanel .navResult .keyBtn.primary.small{background:#141223;color:#fff;border-color:#141223;border-radius:999px}
+.navPanel .navClearHistory{padding:8px 0;color:#848197;font-size:12px}
+.navPanel .navEmpty{border-radius:20px;background:#ffffffb0}
+.navPanel .navMsg{background:#ffffffcc}
+/* 手机小屏 */
+@media (max-width:380px){.keyHero h2{font-size:27px}.keyDeviceArt{width:92px;height:92px}.keyOfficial .keyTabs{gap:16px}}
+
+.keyTop,.navTop{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;margin:2px 0 4px}
+.navTop{justify-content:flex-start;gap:8px;margin:2px 0 12px}
+
+/* ---------- 0.34.0 精修：更贴近官方 3.4.0 的浅色全屏界面 ---------- */
+#shade:is([data-panel=key],[data-panel=park],[data-panel=nav]) .sheet{height:100%;max-height:100%;min-height:100%;border-radius:0;padding:30px 18px 26px;background:linear-gradient(180deg,#ffffff 0,#fdfdfe 24%,#f8f8fb 55%,#f2f2f7 100%);box-shadow:none}
+#shade[data-panel=nav] .sheet{background:#f6f7fe}
+#shade[data-panel=key]{background:#14122355}
+#shade[data-panel=key].sheet{overflow:auto}
+/* 钥匙页头 */
+.keyOfficial .keyTop{min-height:26px;margin:0 0 0;padding:0 2px}
+.keyOfficial .keyBack,.navPanel .navBack{width:30px;height:30px;border-radius:0;background:transparent;box-shadow:none;padding:0;justify-content:flex-start}
+.keyOfficial .keyBack img{width:26px!important;height:26px!important;opacity:.68}
+.navPanel .navBack img{width:26px!important;height:26px!important;opacity:.68}
+.keyOfficial .keyGuide{width:auto;height:auto;color:#141223;font-size:15px;font-weight:400;padding:4px 2px;line-height:1.3}
+.keyOfficial .keyHero{align-items:center;gap:9px;margin:26px 0 20px;padding:0 2px}
+.keyOfficial .keyHero h2{font-size:34px;line-height:1.12;font-weight:400;letter-spacing:.3px;color:#141223;white-space:nowrap}
+.keyOfficial .keyHeroTag{margin-left:auto;transform:none;font-size:11px;letter-spacing:1.3px;color:#656277;white-space:nowrap}
+.keyHeroSq{display:inline-block;flex:0 0 auto;width:5px;height:5px;border:1px solid #141223;background:transparent}
+.keyHeroSq.q2{background:#141223}
+.keyHeroSq.q1{margin-left:10px}
+.keyOfficial .keyTabs{gap:30px;padding:0 2px 18px;margin:0 0 18px;overflow:visible}
+.keyOfficial .keyTabs button{padding:4px 0;font-size:16px;font-weight:400;color:#656277;gap:0}
+.keyOfficial .keyTabs button.on{font-size:17px;font-weight:600;color:#141223}
+/* 手机蓝牙钥匙主卡（官方：名称/蓝牙钥匙/黑胶囊按钮 + 大手机图） */
+.keyOfficial .keyCard{border-radius:26px;background:#fff;box-shadow:0 2px 12px #1412230a;border:0}
+.keyHeroCard{min-height:130px;align-items:center;gap:6px;padding:22px 10px 22px 24px;margin:0 0 12px}
+.keyOfficial .keyHeroText{gap:1px}
+.keyOfficial .keyHeroText strong{font-size:17px;font-weight:500;line-height:1.35;color:#141223;letter-spacing:.1px}
+.keyOfficial .keyHeroText small{font-size:13px;color:#656277;margin-top:1px}
+.keyHeroBtn{min-height:36px;padding:8px 20px;margin-top:9px;border-radius:999px;background:#141223;color:#fff;font-size:14px;font-weight:500;letter-spacing:.2px;align-self:flex-start;border:0;box-shadow:none}
+.keyHeroArt{width:auto;height:112px;margin:0 4px 0 2px;object-fit:contain}
+.keyHeroState{display:block;margin:-7px 6px 14px;font-size:12px;line-height:1.5;color:#656277!important;font-weight:400}
+.keyOfficial .keyDetailCard{padding:4px 20px 10px;border-radius:24px;box-shadow:0 2px 12px #14122308;margin-top:2px}
+.keyOfficial .keyRow{padding:11px 0;border-bottom:1px solid #f1f0f6;font-size:13px;color:#656277}
+.keyOfficial .keyRow b{font-weight:500;color:#141223}
+.keyOfficial .keyRow:last-of-type{border-bottom:0}
+.keyOfficial .keySwitchRow{padding:13px 0;border-top:1px solid #ececf4}
+.keyOfficial .keySwitchRow strong{font-size:15px;font-weight:500;line-height:1.45;color:#141223}
+.keyOfficial .keySwitchRow small{font-size:11.5px;color:#848197;line-height:1.5;margin-top:3px}
+.keyOfficial .keySwitch{width:46px;height:26px;background:#dddee8}
+.keyOfficial .keySwitch.on{background:#7048f0}
+.keyOfficial .keySwitch::after{left:3px;top:3px;width:20px;height:20px;box-shadow:0 1px 4px #14122333}
+.keyOfficial .keySwitch.on::after{transform:translateX(20px)}
+.keyOfficial .keyMore,.keyOfficial .keyFoot{gap:2px;margin:8px 0 2px;justify-content:flex-start}
+.keyOfficial .keyFoot{justify-content:center}
+.keyMore .keyBtn,.keyFoot .keyBtn{min-height:28px;padding:5px 9px;font-size:12px;font-weight:400;background:transparent;color:#656277}
+.keyOfficial .keyActions.keyWide .keyBtn.primary{background:#fff;color:#141223;border:1px solid #141223}
+.keyOfficial .keyBtn.outline{border:1px solid #141223;background:#fff;color:#141223;min-height:44px;font-size:15px;font-weight:500}
+/* 设备卡（NFC / UWB） */
+.keyOfficial .keyItem.keyDeviceCard{background:#fff;border-radius:26px;padding:20px 18px 6px;box-shadow:0 2px 12px #14122308;margin:0 0 14px;border:0}
+.keyOfficial .keyDeviceTop{gap:4px;padding-bottom:8px}
+.keyOfficial .keyDeviceInfo{gap:2px}
+.keyOfficial .keyDeviceInfo strong{font-size:17px;font-weight:500;line-height:1.35;letter-spacing:.1px}
+.keyOfficial .keyDeviceSn{font-size:12px;color:#848197;letter-spacing:.3px;line-height:1.45}
+.keyOfficial .keyState{font-size:12px;color:#656277;margin-top:1px;gap:5px}
+.keyOfficial .keyDot{border-radius:1px;width:6px;height:6px;background:#c6c5d1}
+.keyOfficial .keyState.on .keyDot{background:#40b968}
+.keyOfficial .keyDeviceArt{width:100px;height:100px;margin:-6px -2px 0 0}
+.keyOfficial .keyFobRow{border-top:1px solid #ececf4;padding:15px 0;margin:0;min-height:0;background:transparent;border-radius:0;box-shadow:none;color:#141223;font-weight:400}
+.keyOfficial .keyFobText strong{font-size:15px;font-weight:500}
+.keyOfficial .keyFobText small{font-size:11.5px;margin-top:3px;color:#848197}
+.keyOfficial .keyFobArrow{width:18px;height:18px;opacity:.55}
+.keyOfficial .keyVersionRow{border-top:0;padding:4px 0 16px}
+.keyOfficial .keyVersionRow strong{font-size:15px;font-weight:500;color:#141223;line-height:1.45}
+.keyOfficial .keyVersionRow small{font-size:11.5px;color:#848197;margin-top:3px}
+.keyOfficial .keyItemActions{gap:2px;padding:0 0 10px;justify-content:flex-end;margin-top:0}
+.keyOfficial .keyItemActions .keyBtn{min-height:28px;padding:2px 8px;font-size:12px;font-weight:400;background:transparent;border:0;color:#848197;border-radius:8px}
+.keyOfficial .keyItemActions .keyBtn.primary{background:transparent;color:#6c4be8}
+.keyOfficial .keyItemActions .keyBtn.danger{background:transparent;color:#b33943}
+.keyOfficial .keyCharge{margin:0 0 10px;border-radius:16px;padding:10px 12px;font-size:12px}
+.keyOfficial .keyNote{font-size:12px;color:#848197;line-height:1.65;margin:10px 4px;text-align:center}
+.keyOfficial .keySubhead{margin:20px 4px 8px;font-size:12px;font-weight:500;color:#848197;letter-spacing:.2px}
+.keyOfficial .keyPending{background:#fff;border-radius:20px;padding:14px;box-shadow:0 2px 12px #1412230f;border:0;margin:10px 0}
+.keyOfficial .keyPending p{font-size:13px;line-height:1.6;color:#656277;margin:0 0 8px}
+/* 发送导航：官方搜索/历史列表 */
+.navPanel{padding:0}
+.navPanel .navTop{gap:8px;margin:0 0 16px;align-items:center;min-height:42px}
+.navPanel .navSearch{gap:8px;min-height:42px;padding:0;margin:0;background:transparent;border:0;box-shadow:none}
+.navPanel .navSearch input{height:42px;padding:0 18px;border-radius:999px;background:#e9eaf3;font-size:13px;color:#141223}
+.navPanel .navSearch input::placeholder{font-size:13px;color:#656277;opacity:1}
+.navPanel .navSearch button{padding:8px 2px;border-radius:0;background:transparent;color:#7c4dff;font-size:15px;font-weight:500;min-width:42px;text-align:right;box-shadow:none}
+.navPanel .navMap{height:170px;border-radius:22px;margin:0 0 10px;border:1px solid #e6ebf4;box-shadow:0 4px 14px #1c335b0f}
+.navPanel .navMapLabel{top:10px;left:10px;border-radius:12px;background:#ffffffd9;padding:6px 10px;font-size:10px;box-shadow:0 2px 8px #1c335b14}
+.navPanel .navMapLabel b{font-size:12px}
+.navPanel .navResults{margin:2px 0 0}
+.navPanel .navResult{display:flex;align-items:center;gap:10px;padding:15px 2px;margin:0;border:0;border-bottom:1px solid #ececf4;border-radius:0;background:transparent;box-shadow:none}
+.navClock{display:block;width:24px;height:24px;flex:0 0 auto;object-fit:contain;pointer-events:none;opacity:.82}
+.navPanel .navResultMain{flex:1;min-width:0;display:block}
+.navPanel .navResultName strong{display:block;font-size:17px;font-weight:700;line-height:1.35;color:#141223;letter-spacing:.1px;overflow-wrap:anywhere}
+.navPanel .navResultName small{display:block;font-size:12px;line-height:1.5;color:#848197;margin-top:4px;overflow-wrap:anywhere}
+.navPanel .navResultDist{display:block;font-size:11px;color:#848197;margin-top:1px}
+.navPanel .navResult .keyBtn.primary.navCarSend{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;flex:0 0 auto;width:auto;min-height:0;padding:0;margin:0 2px 0 6px;background:transparent;border:0;border-radius:0;color:#656277;box-shadow:none}
+.navCarArt{display:block;width:40px;height:40px;padding:7px;box-sizing:border-box;border:1px solid #dcdde8;border-radius:50%;object-fit:contain;pointer-events:none;background:#fff}
+.navCarSend i{font-style:normal;font-size:10px;line-height:1.3;font-weight:400;color:#848197;white-space:nowrap}
+.navPanel .navHistoryTitle{justify-content:center;margin:16px 0 2px;font-size:0;font-weight:400}
+.navPanel .navHistoryTitle>span{display:none}
+.navPanel .navClearHistory{padding:8px 18px;background:transparent;border:0;color:#656277;font-size:14px;font-weight:400}
+.navPanel .navEmpty{border:0;border-radius:0;background:transparent;padding:24px 14px;color:#848197;font-size:13px}
+.navPanel .navHint{font-size:12px;line-height:1.65;color:#848197;margin:8px 4px 10px;text-align:left}
+.navPanel .navMsg{border-radius:14px;background:#ffffffd9;padding:10px 12px}
+.navPanel .keyErr,.navPanel .navHint+.keyErr{border-radius:14px}
+/* 车辆位置：官方浅蓝白 + 更轻的卡片 */
+#shade:is([data-panel=location],[data-panel=find]) .sheet{background:linear-gradient(180deg,#ffffff 0,#eef4fb 12%,#e6f0fa 42%,#eef5fc 58%,#ffffff 100%)}
+.locPanel{padding:0 0 12px}
+.locPanel .locMap{height:250px;border-radius:26px;border:0;box-shadow:0 6px 18px #1c335b14;margin:0 0 10px}
+.locPanel .locMapTop{left:12px;right:12px;top:12px}
+.locPanel .locMapChip{border:0;background:#ffffffd9;backdrop-filter:blur(6px);border-radius:12px;padding:6px 10px;box-shadow:0 2px 8px #1c335b14}
+.locPanel .locMapChip b{font-size:12px;font-weight:500;color:#656277}
+.locPanel .locMapChip span{font-size:11px;color:#848197}
+.locPanel .locRefresh{width:34px;height:34px;background:#ffffffd9;box-shadow:0 2px 8px #1c335b14}
+.locPanel .locCard{padding:14px 12px 4px;margin:0 0 4px;border:0;border-radius:24px 24px 0 0;background:#fffffff2;box-shadow:none}
+.locCardTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.locPanel .locKicker{gap:5px;font-size:12.5px;color:#656277;font-weight:400}
+.locKickerArt{height:13px;opacity:.85}
+.locTag{font-size:9.5px;line-height:1.3;letter-spacing:.9px;color:#656277;white-space:nowrap;opacity:.9}
+.locPanel .locTitle{font-size:23px;line-height:1.32;font-weight:700;letter-spacing:.15px;color:#141223}
+.locPanel .locSub{font-size:12.5px;line-height:1.55;color:#656277;margin-top:4px}
+.locPanel .locQuicks{gap:8px}
+.locPanel .locQuick{gap:4px;font-size:10.5px;color:#656277;font-weight:400}
+.locPanel .locQuick img{width:52px;height:52px;padding:11px;box-sizing:border-box;border:1px solid #2a2a3a40;border-radius:50%;background:#fff}
+.locPanel .locSection{margin:0 0 4px;border:0;border-radius:0;background:#fffffff2;box-shadow:none;padding:15px 12px 13px}
+.locPanel .locSection:last-of-type{border-radius:0 0 24px 24px;margin-bottom:10px;padding-bottom:16px}
+.locSection+.locCard{border-radius:24px 24px 0 0}
+.locPanel .locSectionTitle{font-size:15px;font-weight:600;color:#141223;margin:0 0 10px}
+.locPanel .locSectionTitle small{font-size:11px;color:#848197;font-weight:400}
+.locPanel .locFind{gap:8px}
+.locPanel .locFind .keyBtn{flex:1;min-width:84px;padding:11px 8px;border-radius:14px;background:#f4f1ff;color:#6c4be8;font-size:13px;font-weight:500}
+.locPanel .locPhoto{aspect-ratio:16/9;border-radius:10px;background:#eef2f8}
+.locPanel .locPhoto span{left:6px;top:6px;right:auto;bottom:auto;padding:3px 6px;border-radius:3px;background:#00000088;color:#fff;font-size:10px;line-height:1.35;font-weight:500}
+.locPanel .locPhotoRight{gap:5px}
+.locPanel .locPhotoRight small{font-size:12px;color:#656277}
+.locPanel .locIconBtn{width:30px;height:30px;background:transparent}
+.locPanel .locIconBtn img{width:19px;height:19px;opacity:.8}
+.locPanel .locSpace{border-bottom:0;padding:2px 0 6px;font-size:14.5px!important;color:#141223;gap:6px;min-height:38px}
+.locPanel .locSpace b{font-weight:700;font-size:15px}
+.locSpaceHint{width:17px;height:17px;opacity:.75}
+.locPanel .locSpaceEdit input{background:#f3f4fa;border-radius:10px;border:0;padding:9px 12px;font-size:13px;color:#141223;outline:none;flex:1;min-width:0;height:38px;box-sizing:border-box}
+.locPanel .locSpaceEdit .keyBtn{border-radius:10px;padding:9px 14px;font-size:13px;background:#f1edff;color:#6040cf}
+.locPanel .locPrivacyRow{padding:12px 0;border-top:1px solid #ececf4}
+.locPanel .locPrivacyRow strong{font-size:14px;font-weight:500}
+.locPanel .locPrivacyRow small{font-size:11px;color:#848197}
+.locPanel .locNote,.locPanel>.keyNote{font-size:12px;color:#848197}
+/* 泊车助手：延续官方浅色 */
+#shade[data-panel=park] .sheet{background:linear-gradient(180deg,#ffffff 0,#fafaff 30%,#f4f2fb 100%)}
+.parkOfficial .parkHead h3{font-weight:500;font-size:32px;letter-spacing:.3px;line-height:1.15}
+.parkOfficial .parkHead small{font-size:13px;color:#656277}
+.parkOfficial .parkArt{background:linear-gradient(160deg,#ffffff 0,#eef0ff 58%,#e7e3ff 100%);border-radius:26px;box-shadow:0 2px 12px #1412230a;padding:12px 14px 10px}
+.parkOfficial .parkCarArt{width:168px;max-width:56%}
+.parkOfficial .parkStatus{margin:8px 0 2px;border-radius:14px;background:#f3f1ff;color:#5a3fc4;font-size:13px;padding:10px 12px}
+.parkOfficial .parkWarn{background:#fff8ec;border-radius:14px;font-size:12px;line-height:1.65;color:#8a6a3a}
+.parkOfficial .parkBtn{border-radius:16px;min-height:62px;box-shadow:0 2px 10px #1412230a;border:1px solid #ececf4}
+.parkOfficial .parkBtn.primary{background:#141223;border-color:#141223;color:#fff}
+.parkOfficial .keyNote{color:#848197;font-size:12px}
+@media (max-width:380px){.keyOfficial .keyHero h2{font-size:31px}.keyOfficial .keyTabs{gap:20px}.keyHeroArt{height:100px}.keyOfficial .keyDeviceArt{width:88px;height:88px}}
+
+/* 0.34.0b 全屏无系统标题栏：车辆位置/寻车 */
+#shade:is([data-panel=location],[data-panel=find]) .sheet{height:100%;max-height:100%;min-height:100%;border-radius:0;padding:0;background:linear-gradient(180deg,#ffffff 0,#eef4fb 10%,#e6f0fa 40%,#eef5fc 58%,#ffffff 100%);box-shadow:none}
+#shade:is([data-panel=location],[data-panel=find]) .sheet>.handle,#shade:is([data-panel=location],[data-panel=find]) .sheet>.sectionTitle{display:none!important}
+#shade:is([data-panel=location],[data-panel=find]) #content{padding:0}
+.locPanel{padding:0 14px 18px;background:transparent}
+.locTopBar{display:flex;align-items:center;min-height:44px;padding:24px 0 2px}
+.locTopBar .locBack{width:32px;height:32px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:flex-start;box-shadow:none}
+.locTopBar .locBack img{width:26px!important;height:26px!important;opacity:.68}
+.locPanel .locMap{height:288px;width:calc(100% + 28px);margin:0 -14px 10px;border-radius:0;box-shadow:none;border:0}
+.locPanel .locMap .mapCtlBtn{background:#ffffffe6;border:1px solid #ffffff;box-shadow:0 2px 10px #1c335b22;color:#141223;border-radius:12px}
+.locPanel .locMapChip{border-radius:12px;padding:6px 10px;background:#ffffffd9}
+.locPanel .locMap .locRefresh{width:34px;height:34px;background:#ffffffd9;border:0;box-shadow:0 2px 8px #1c335b22}
+.locPanel .locCard{border-radius:0;background:transparent;box-shadow:none;padding:13px 12px 2px;margin:0 -12px 0;position:relative}
+.locPanel .locCard:before{content:'';position:absolute;inset:-30px 0 0;z-index:-1;background:radial-gradient(120% 180% at 100% 100%,#ffffff 20%,#ffffffd9 45%,#ffffff00 100%)}
+.locPanel .locSection{border-radius:0;background:transparent;box-shadow:none;padding:14px 12px 12px;margin:0 -12px 0}
+.locPanel .locSection+.locSection{border-top:1px solid #dfe8f2aa}
+.locPanel .locSection:last-of-type{border-radius:0}
+.locPanel>.keyNote{font-size:12px;color:#848197;text-align:center;margin:10px 8px 0}
+.locPanel .locSpace{border-bottom:0;padding:0 0 2px;min-height:30px}
+
+.locCardTop .locKicker{flex:1;justify-content:space-between;gap:10px}
+.locKicker>.locKickerArt{margin-left:auto;height:14px;width:auto;opacity:.9}
+
+/* 爱车与车控车设，统一 32px 图标画布 */
+#home .tiles button:not(.acCard) img,#home .tools button img,#home .tools button i.tyreIcon{width:32px;height:32px;object-fit:contain}
+#home .tiles .acCard img{position:absolute;right:10px;top:16px;width:36px;height:36px;padding:5px;background:#f3f3f8;border-radius:50%}
+#home .acCard.running img{background:#e6dbff}
+#home .tiles button:not(.acCard){gap:8px;padding:0 10px}
+#home .tiles button:not(.acCard) strong{font-size:clamp(14px,4vw,16px);color:#151323}
+#home .officialEntry,#home .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;padding:0;margin:0 0 10px;box-shadow:none;overflow:visible}
+#home .officialEntry button,#home .tools button{display:flex;align-items:center;justify-content:center;flex-direction:row;gap:10px;background:white;border-radius:20px;min-height:68px;padding:0 6px;color:#151323;font-size:clamp(14px,4.2vw,16px);font-weight:400;box-shadow:0 3px 10px #18152c05}
+#home .officialEntry img{width:32px;height:32px}
+#home .officialEntry [data-open=nav] img,#home .tools [data-open=tyre] i,#home .tools [data-open=find] img{filter:brightness(.58);transform:scale(1.15)}
+#home .tools [data-open=find] img{filter:none;transform:scale(1.28)}
+#home .officialEntry button{justify-content:flex-start;padding-left:clamp(12px,6vw,28px)}
+#content dialog.keyPending{position:fixed;inset:0;margin:auto;width:86%;max-width:370px;padding:24px;border:0;border-radius:10px;text-align:center;color:#151323}
+#content dialog.keyPending::backdrop{background:#0009}
+#content dialog.keyPending strong{font-size:16px;font-weight:500}
+#content dialog.keyPending p{margin:16px 0 22px;color:#656277}
+#content dialog.keyPending .keyActions{flex-direction:row-reverse}
+#content dialog.keyPending button{flex:1;height:40px;border:1px solid currentColor;border-radius:22px;color:#49475d;background:white;font-size:14px}
+#content dialog.keyPending button.danger{color:#824dfc}
+#content .destinationView .navBack{background:none;box-shadow:none}
+#content .destinationView .destinationQuery{text-align:left}
+#content .destinationView .navTop{margin:0 0 12px}
+#content .keyOfficial .keyFobRow{border-bottom:1px solid #ececf4;border-radius:0;padding:12px 0}
+#content .keyOfficial .keyNote{padding-inline:14px}
+#content .keyOfficial .keyItemActions{margin:0}
+#home .officialEntry small{font:inherit;color:inherit}
+#home .tools button{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:22px 17px;align-content:center;text-align:left;justify-items:start;gap:1px 10px;padding:0 4px 0 clamp(12px,6vw,28px)}
+#home .tools :is(img,i){grid-row:1/3}
+#home .tools button small{display:block;color:#817e95;font-size:11px;line-height:16px;margin:0}
+#home :is(.tools,.officialEntry) button:active{background:#f6f4ff}
+
+/* 共享标题、开关与按钮 */
+#shade:is([data-panel=key],[data-panel=park]) .sheet{background:linear-gradient(#fff,#f2f2f7 34%);padding-inline:10px}
+#content :is(.parkOfficial,.keyOfficial) .keyTop{margin:0 12px 12px}
+#content .keyGuide{font-size:14px;color:#151323;padding:0 2px}
+#content .keyHero{display:flex;align-items:baseline;gap:0;margin:0 14px 24px}
+#content .keyHero h2{font-size:28px;line-height:1.35;font-weight:400;letter-spacing:0;margin:0}
+#content .keyHeroTag{margin-left:auto;font:10px monospace;color:#656277;transform:none;letter-spacing:.5px}
+#content .keyHeroSq{width:4px;height:4px;margin-left:clamp(18px,8vw,32px);align-self:center}
+#content .keyTabs{display:flex;justify-content:flex-start;gap:clamp(14px,7vw,32px);padding:0;margin:0 14px 8px}
+#content .keyTabs button{font-size:14px;font-weight:400;color:#49475d;white-space:nowrap;flex:none}
+#content .keyTabs button.on{font-weight:500;font-size:16px;color:#151323}
+#content .keyOfficial :is(.keyCard,.keyDeviceCard){border-radius:20px;box-shadow:0 2px 7px #14122304;padding-inline:clamp(20px,8vw,34px)}
+#content .keyDeviceTop{align-items:center;padding-bottom:16px}
+#content .keyDeviceSn{font-size:13px;color:#656277;margin:5px 0 12px}
+#content .keyState{display:flex;align-items:center;gap:8px;font-size:12px;color:#656277;margin-top:8px}
+#content .keyDot{border-radius:0;width:4px;height:4px}
+#content .keyState.on .keyDot{background:#46d98e}
+#content .keyHeroArt{height:120px;width:80px;margin:-12px -12px -12px 0}
+#content .keySwitchRow,#content .locPrivacyRow{min-height:59px;padding:12px 0;align-items:center}
+#content :is(.keySwitchRow,.locPrivacyRow,.keyFobText) strong{font-size:13px;font-weight:400;color:#151323}
+#content :is(.keySwitchRow,.locPrivacyRow,.keyFobText) small{font-size:11px;color:#838197;margin-top:5px}
+#content button.keySwitch{display:block;position:relative;width:42px;min-width:42px;height:24px;min-height:24px;flex:0 0 42px;border-radius:24px;padding:0;border:0;background:#d9d9e3;box-shadow:none;overflow:visible;transition:background .16s}
+#content button.keySwitch:before{content:"";position:absolute;inset:-10px -3px}
+#content button.keySwitch:after{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;background:white;border-radius:50%;box-shadow:none;transform:none;transition:transform .16s}
+#content button.keySwitch.on{background:#824dfc}
+#content button.keySwitch.on:after{transform:translateX(18px)}
+#content .keyOfficial .keyWide{margin:24px 14px 12px}
+#content .keyWide .keyBtn{background:none;color:#151323;border:1px solid #151323;border-radius:32px;font-size:14px;font-weight:500}
+
+/* 泊出方向按车身方位排布 */
+#content .parkOfficial .keyHero{margin-bottom:12px}
+#content .parkStatus{background:transparent;text-align:left;padding:0 14px;color:#656277;font-size:13px;line-height:20px;margin:0}
+#content .parkStatus:before{content:"";display:inline-block;width:5px;height:5px;background:#aaa8ba;margin:0 8px 3px 0}
+#content .parkStatus.ready:before{background:#44d88b}
+#content .parkStatus.fail{color:#b73834}
+#content .parkWarn{background:none;color:#625e73;font-size:12px;line-height:1.55;padding:0;margin:8px 14px 14px}
+#content .parkH{font-size:13px;font-weight:400;color:#656277;margin:12px 14px 8px}
+#content .parkGrid{margin:0 0 10px;gap:8px}
+#content .parkBtn{margin:0;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:#fff;color:#151323;border-radius:24px;font-size:14px;font-weight:500;box-shadow:none;gap:2px;min-height:44px;padding:0}
+#content .parkBtn.primary{background:#151323;color:white}
+#content .parkCtl .parkBtn:nth-child(2){border:1px solid #151323}
+#content .parkDirs{grid-template-columns:repeat(3,1fr);background:white;border-radius:20px;padding:8px;gap:0}
+#content .parkDirs .parkBtn{min-height:clamp(60px,8.6vh,82px);font-size:12px;font-weight:400;border-radius:15px}
+#content .parkBtn:active:not(:disabled){background:#824dfc;color:white}
+#content .parkIcon{width:46px;height:46px;margin:-4px 0}
+.parkVehicle{position:relative;pointer-events:none}
+#content .parkCarArt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:190%;width:auto;max-width:none}
+#content .parkOfficial .keyNote{margin:10px 14px;line-height:1.55;font-size:11px}
+/* 导航与寻车 */
+#content .navPanel.searching .navMap{display:none}
+#content .navPanel{padding:0 6px;display:flex;flex-direction:column}
+#content .navHint{order:1;color:#848197;margin-top:24px}
+#content .navSearch input{height:38px;padding:0 16px;font-size:13px}
+#content .navResultName strong{font-size:16px;font-weight:500}
+#content .navCarArt{padding:0;border:0;background:none}
+#content .navClearHistory{font-size:14px;color:#848197}
+#content .locMap{height:clamp(285px,46vh,500px)}
+#content .mapView{background:#edf6ff}
+#content .mapView:after{content:"";position:absolute;inset:0 0 auto;height:75px;transform:none;box-shadow:none;background:linear-gradient(#ffffffef,transparent);pointer-events:none}
+#content .mapCtlBtn,#content .locRefresh{border-radius:5px;box-shadow:0 5px 15px #18152c0d;background:#fffffff5}
+#content .mapHereBtn img{height:42px;width:42px;object-fit:contain}
+#content .mapPin.mapCar{width:76px;height:auto;max-height:none}
+#content .locQuick img{width:46px;height:46px;padding:0;border:0}
+#content .locPanel :is(.locCard,.locSection){background:#fff;padding:18px 22px;margin:0 -14px;border-radius:0}
+#content .locCardTop{margin-bottom:18px}
+#content .locTitle{font-size:16px;font-weight:500}
+#content .locPanel .locSectionTitle{font-size:14px;font-weight:500}
+.destinationView{display:flex;flex-direction:column;height:calc(100dvh - 70px);min-height:450px}
+.destinationView .navTop{display:flex;gap:8px}
+#content .destinationQuery{flex:1;text-align:left;border-radius:25px;background:#f2f2f7;padding:0 18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.destinationMap{flex:1;position:relative;overflow:hidden;margin:0 -18px}
+#content .destinationPin{width:64px;height:auto;transform:translate(-50%,-70%);background:none;box-shadow:none}
+.destinationCard{background:white;margin:0 -18px;padding:20px 24px}
+.destinationCard h3{font-weight:500;margin:18px 0 6px;font-size:17px}
+.destinationCard p{color:#656277;margin:0 0 20px;font-size:13px}
+.destinationActions{display:flex;gap:12px}
+#content .destinationActions button{border:1px solid #151323;color:#151323;flex:1;border-radius:25px;font-size:14px}
+#content .destinationActions .sendDestination{background:#151323;color:white}
+@media(max-width:350px){#content .keyTabs{gap:12px;margin-inline:8px}#content .keyTabs button.on{font-size:15px}#home .tiles .acCard img{width:30px;height:30px;right:5px}}
+
+#home #shortcuts :is([data-key=heat],[data-key=guard]) i:not(.feedback){background-size:24px}
+#home #shortcuts .extraQuick:not(.iconActive):not(.guardOn):not([data-key=heat]):not([data-key=guard]) i:not(.feedback){background-size:32px}
+
+#content .navPanel .navSaved{margin:14px 0 4px;padding:0 14px;border-radius:18px;background:white}
+.navSaved .savedHead,.navSaved .savedRow{display:flex;align-items:center;gap:10px;min-height:48px}
+.navSaved .savedHead{justify-content:space-between;font-size:14px}
+.navSaved .savedHead span,.navSaved small{color:#848197;font-size:12px}
+.navSaved .savedRow{border-top:1px solid #eeedf5;padding:10px 0}
+.navSaved .savedRow :is(strong,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navSaved .savedRow strong{font-size:15px;font-weight:500;margin-bottom:4px}
+#content .navSaved :is(.savedEdit,.savedRemove){color:#7950e8;font-size:13px;padding:0 3px;min-height:40px;border:0;background:none;flex:none}
+#content .navSaved .savedRemove{color:#b14b60}
+#content .navPanel button.navCarSend{display:grid;grid-template-columns:52px;grid-template-rows:40px 15px;place-items:center;justify-content:center;gap:3px;flex:0 0 52px;width:52px;height:58px;padding:0;border:0;background:transparent;box-shadow:none}
+#content .navPanel button.navCarSend :is(i,img){position:static;display:block;margin:0;padding:0;transform:none;text-align:center}
+#content .navPanel button.navCarSend i{width:100%;height:15px;font:normal 11px/15px sans-serif;color:#77748c}
+#content .navPanel button.navCarSend img{width:40px;height:40px;object-fit:contain}
+
+.myParking{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px}
+.myParking strong{font-weight:500;font-size:15px}
+#content .spaceTake{padding:9px 18px;border-radius:22px;background:#f0ebff;color:#7742dd;font-size:13px}
+#content .localParking{padding:0;display:block;background:#f2f2f8;border-radius:12px;width:100%;min-height:90px;overflow:hidden}
+#content .localParking img{display:block;height:180px;width:100%;object-fit:cover}
+#content .photoViewer[open]{display:grid;place-items:center;position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden;background:#090912;border:none;padding:0;margin:0}
+#content .photoViewer img{object-fit:contain;position:absolute;max-width:none;max-height:none;transition:transform .22s}
+#content .photoViewer .closePhoto{position:absolute;right:16px;top:20px;padding:10px 18px;background:#393949cd;color:white;border-radius:24px;z-index:3}

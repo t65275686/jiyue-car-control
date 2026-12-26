@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="simo" android:shortcutShortLabel="@string/shortcut_simo" android:icon="@drawable/shortcut_simo">
+        <intent android:action="com.jiyue.cloud.demo.QUICK_SIMO" android:targetPackage="com.jiyue.cloud.demo" android:targetClass="com.jiyue.cloud.MainActivity"/>
+    </shortcut>
+</shortcuts>

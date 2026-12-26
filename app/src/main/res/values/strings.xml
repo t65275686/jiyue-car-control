@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">极越车控 · 演示</string>
+    <string name="shortcut_simo">SIMO</string>
+    <string name="shortcut_unlock">解锁</string>
+    <string name="shortcut_ready">一键备车</string>
+    <string name="shortcut_trunk">开关后备箱</string>
+    <string name="shortcut_port">开关充电口</string>
+</resources>

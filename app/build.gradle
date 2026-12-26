@@ -1,0 +1,19 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.jiyue.cloud'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.jiyue.cloud.demo'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "0.43.1-demo"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

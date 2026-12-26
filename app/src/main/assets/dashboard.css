@@ -1,0 +1,292 @@
+/* 两列，每格 74px。保留原控件和状态节点，避免中断车辆事件绑定。 */
+#home #dashboard,.homeEditor .editGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:74px;grid-auto-flow:row dense;gap:10px;margin:0}
+#home #dashboard>section{display:contents}
+#dashboard #security,#home #dashboard .dashTile>:not(.dashFace){display:none}
+#home #dashboard[hidden],#home #dashboard .dashTile[hidden],.homeEditor [hidden]{display:none!important}
+#home #dashboard .dashTile,.homeEditor .dashTile{
+ position:relative;display:block;width:100%;min-width:0;min-height:0;height:100%;padding:0;margin:0;border:0;border-radius:20px;overflow:hidden;color:#151323;text-align:left;background:#fff;box-shadow:0 3px 10px #18152c05;font-size:14px;font-weight:400;user-select:none;-webkit-user-select:none
+}
+#home #dashboard .dashTile:active{background:#f7f5ff}
+#dashboard .dashFace,.homeEditor .dashFace{display:flex;width:100%;flex-direction:column;justify-content:center;gap:10px;height:100%;padding:12px clamp(10px,3.4vw,18px);box-sizing:border-box;pointer-events:none}
+.dashFace .dashHead,.dashFace .dashMetric{display:flex;align-items:center;min-width:0;gap:8px}
+#home #dashboard .dashFace img,.homeEditor .dashFace img{flex:none;position:static;display:block;width:32px;height:32px;padding:0;margin:0;object-fit:contain;border-radius:0;background:transparent}
+.dashFace .dashLabels{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.dashFace .dashTitle,.dashFace .dashValue,.dashFace .dashMetric span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+.dashFace .dashTitle{font-size:clamp(14px,4vw,16px);color:#151323;font-weight:500}
+.dashFace .dashValue{font-size:11px;color:#77748a}
+.dashFace .dashRows{display:grid;gap:6px;min-width:0}
+.dashFace .dashMetric{justify-content:space-between;font-size:12px;color:#827f95}
+.dashFace .dashMetric span:last-child{color:#302b41;text-align:right}
+#dashboard [data-size="21"] .dashFace,.homeEditor [data-size="21"] .dashFace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center}
+[data-size="21"] .dashMetric{flex-direction:column;gap:3px;align-items:flex-end;font-size:11px}
+[data-size="21"] .dashMetric span{max-width:100%}
+[data-size="21"] .dashMetric span:last-child{font-size:15px}
+#dashboard [data-size="12"] .dashFace,.homeEditor [data-size="12"] .dashFace,
+#dashboard [data-size="22"] .dashFace,.homeEditor [data-size="22"] .dashFace{justify-content:space-between;padding-block:16px}
+[data-size="12"] .dashHead{align-items:flex-start;flex-direction:row-reverse;gap:2px}
+[data-size="12"] .dashValue{font-size:13px;color:#774adc}
+[data-size="12"] .dashRows,[data-size="22"] .dashRows{border-top:1px solid #efeff4;padding-top:10px}
+[data-size="12"] .dashMetric{font-size:11px;gap:4px}
+[data-size="12"] .dashMetric span:first-child{flex-shrink:0}
+[data-size="22"] .dashRows{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+[data-size="22"] .dashValue{font-size:14px;color:#7548dd}
+[data-size="22"] .dashLabels{flex-direction:row;justify-content:space-between;align-items:center}
+[data-card=ac][data-size="12"] .dashHead{flex-direction:row}
+[data-card=ac][data-size="12"] .dashValue{font-size:clamp(24px,7.6vw,34px);line-height:1.2;color:#302c41}
+[data-card=ac][data-size="12"] .dashTitle{font-size:12px}
+#home #dashboard [data-card=ac] .dashFace img,.homeEditor [data-card=ac] .dashFace img{padding:4px;border-radius:50%;background:#f4f4fa}
+#home #dashboard .running .dashFace img{background:#eee8ff}
+#editHome,.boardReset{display:block;margin:16px auto 0;padding:0 26px;min-height:40px;border:1px solid #aaa8b8;border-radius:24px;font-size:14px;color:#47445c;background:#ffffffec}
+.homeEditor[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;background:linear-gradient(white,#f3f3f8 30%);width:100%;height:100%;max-width:600px;max-height:none;box-sizing:border-box;border:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);color:#151323;overflow:hidden}
+.homeEditor::backdrop{background:#15132380}
+.homeEditor .arrangeBar{padding:10px 14px 4px;border:none;flex:none}
+.homeEditor .arrangeBar strong{font-size:18px}
+.homeEditor .arrangeCancel{color:#646075}
+.homeEditor .arrangeDone{background:none;color:#824dfc;font-size:15px}
+.boardTabs{display:flex;align-items:center;padding:8px 22px;gap:26px}
+.editorTab{color:#656277;font-size:14px;min-height:38px}
+.editorTab[aria-pressed=true]{font-size:17px;font-weight:500;color:#151323}
+.boardHint{font-size:12px;line-height:1.6;color:#79758e;margin:8px 10px 14px}
+.cardEditor{min-height:0;flex:1;display:flex;flex-direction:column}
+.boardScroll,.quickEditor{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 12px 22px;scroll-padding:10px}
+.quickEditor #shortcuts,.quickEditor .quickTray{background:#fff;border-radius:20px;margin:4px 0 12px;color:#322f45;padding:16px 8px}
+.quickEditor .quickTile{display:flex;align-items:center;color:#302e45}
+.quickEditor .resetQuick{color:#824dfc}
+.homeEditor .dashTile{touch-action:none;transition:none}
+.homeEditor .editGrid .dashTile:active:not(.draggingCard){transform:none}
+.homeEditor .dashTile[aria-pressed=true]{box-shadow:inset 0 0 0 2px #824dfc}
+.homeEditor .draggingCard{pointer-events:none;z-index:5;opacity:.85;box-shadow:0 10px 30px #25214623}
+.homeEditor .dashTile.dropTarget{background:#e6defc}
+.dashLibrary{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.dashLibrary .boardHint{grid-column:1/-1;margin:20px 10px 0}
+.addCard{background:white;border-radius:16px;min-height:50px;font-size:14px;color:#302d45}
+.addCard>.cardBadge{font-size:18px;color:#824dfc}
+@media(max-width:350px){
+ .dashFace .dashHead{gap:4px}
+ .dashFace .dashMetric{font-size:10px}
+ [data-size="22"] .dashRows{column-gap:12px}
+}
+
+#home #dashboard .dashFace img[src$="menu_location.webp"],.homeEditor .dashFace img[src$="menu_location.webp"],
+#home #dashboard .dashFace img[src$="menu_center.webp"],.homeEditor .dashFace img[src$="menu_center.webp"]{filter:brightness(.62);transform:scale(1.13)}
+#home #dashboard .dashFace img[src*="ic_poc_"],.homeEditor .dashFace img[src*="ic_poc_"]{transform:scale(1.25)}
+#home #shortcuts .extraQuick[data-key] span,.quickEditor .quickTile span{white-space:nowrap;font-size:clamp(11px,3.1vw,13px)}
+#home #dashboard .dashFace .dashHead{width:100%}
+#home #dashboard .dashFace .dashRows{width:100%}
+#dashboard .dashMetric span:first-child{flex-shrink:0}
+#home #dashboard [data-size="22"] .dashFace,.homeEditor [data-size="22"] .dashFace{padding:18px}
+@media(max-width:350px){
+ #home #dashboard [data-size="22"] .dashFace,.homeEditor [data-size="22"] .dashFace{padding:14px}
+}
+
+/* Shared feature headings and transitions. Keep the camera controls over the video. */
+#shade[data-panel] .sheet{animation:none}
+#shade[data-panel]:not([data-panel=camera]) #sheetTitle,#me h1[data-tag]{
+ display:flex;align-items:baseline;flex:1;min-width:0;color:#141223;letter-spacing:0;
+ font:400 clamp(24px,7.5vw,28px)/1.35 JD,sans-serif;white-space:nowrap
+}
+#shade[data-panel]:not([data-panel=camera]) #sheetTitle::before,#me h1[data-tag]::before{
+ content:attr(data-tag);order:1;margin-left:auto;color:#656277;letter-spacing:.5px;font:10px monospace
+}
+#shade[data-panel]:not([data-panel=camera]) #sheetTitle::after,#me h1[data-tag]::after{
+ content:'';order:2;align-self:center;box-sizing:border-box;width:4px;height:4px;
+ border:1px solid #141223;background:transparent;box-shadow:clamp(18px,8vw,32px) 0 #141223;
+ margin:0 clamp(18px,8vw,32px)
+}
+#shade[data-panel=trips] .sheet>.sectionTitle{height:104px;align-items:end;padding:0 24px 10px}
+#shade[data-panel=trips] #close{top:2px;width:44px;height:44px}
+#content .navPanel>.keyHero,#content .locPanel>.keyHero{margin:4px 6px 18px}
+#content .keyHero h2{font-size:clamp(24px,7.5vw,28px);color:#141223}
+#content .locTopBar{padding-top:4px}
+#shade:is([data-panel=about],[data-panel=weather],[data-panel=windowSet],[data-panel=ready]) #close{margin-left:14px}
+#shade[data-panel] .sectionTitle{top:0}
+#home #shortcuts [data-key=heat].iconActive i:not(.feedback){background-color:#824dfc;border-radius:50%;background-image:url(stock/ic_battery_setting_heating_on.png);background-size:contain}
+@keyframes uiLift{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes uiAppear{from{opacity:0}to{opacity:1}}
+@keyframes uiDialog{from{opacity:0;transform:scale(.96) translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ #shade:not([hidden]),dialog[open]::backdrop{animation:uiAppear .2s ease-out}
+ .homeEditor[open],.navResults,.navEmpty,.locPhotoGrid,.tripDetail,.gallery #viewerBar :is(.kitOptions,#plateOptions,#parts),.sceneFoot,#simoBuilder:not([hidden]),#simoAnswer:not([hidden]),.simoMsg:last-child{animation:uiLift .32s cubic-bezier(.18,.75,.24,1) backwards}
+ dialog.keyPending[open]{animation:uiDialog .26s cubic-bezier(.18,.75,.24,1)}
+ .navResult{animation:uiLift .3s cubic-bezier(.18,.75,.24,1) backwards}
+ .navResult:nth-child(2){animation-delay:35ms}
+ .navResult:nth-child(3){animation-delay:65ms}
+ .navResult:nth-child(n+4){animation-delay:90ms}
+ .sheet button:not(.parkBtn),.dashTile,.kitOptions button,.customTabs button{transition:color .18s,background-color .2s,border-color .2s,opacity .18s}
+ #shortcuts .extraQuick:not(.quickTile) i:not(.feedback),.dashHead img{transition:transform .18s ease-out}
+ #shortcuts .extraQuick:active i:not(.feedback),.dashTile:active .dashHead img{transform:scale(.9)}
+}
+
+#shade[data-panel=camera] #sheetTitle{display:flex;align-items:center;flex:1;margin:0 22px 0 58px;font:400 21px JD,sans-serif;letter-spacing:0;text-shadow:0 1px 4px #15132366}
+#shade[data-panel=camera] #sheetTitle:before{content:attr(data-tag);order:1;margin-left:auto;font:10px monospace;letter-spacing:.5px}
+#shade[data-panel=camera] #sheetTitle:after{content:'';order:2;width:4px;height:4px;box-sizing:border-box;border:1px solid white;box-shadow:22px 0 white;margin:0 22px}
+#shade[data-panel=weather] #content button{border-radius:22px;background:white;border:1px solid #e2e1eb;color:#352f45}
+#shade[data-panel=weather] #content button:first-of-type{background:#151323;color:white}
+@media(max-width:355px){
+ #shade[data-panel]:not([data-panel=camera]) #sheetTitle::after{margin:0 16px;box-shadow:16px 0 #141223}
+ #shade[data-panel=weather] #sheetTitle{font-size:21px}
+}
+
+#shade[data-panel=booking] .sheet{height:100%;max-height:100%;background:linear-gradient(white,#f2f2f7 40%);border-radius:0;padding:0 12px 35px}
+#shade[data-panel=booking] .handle{display:none}
+#shade[data-panel=booking] .sectionTitle{background:transparent;padding:60px 12px 8px}
+#shade[data-panel=booking] #close{position:absolute;left:0;top:4px;background:transparent url(stock/ic_appbar_back.png) center/26px no-repeat}
+#shade[data-panel=booking] #close svg{display:none}
+.bookBox,.bookConfirm{display:grid;gap:18px;padding:22px;border-radius:20px;background:white;color:#151323;text-align:left}
+.bookBox small,.bookBox p,#simoJobs{font:13px/1.65 JD,sans-serif;color:#716e86;margin:0}
+.bookBox strong{font-size:17px;font-weight:500}
+.bookBox label,.weekRow,.bookConfirm div,.rapidBar,.rapidBar>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.bookBox label{padding:10px 0;border-bottom:1px solid #efeff5}
+.bookBox input,.bookBox select{width:50%;text-align:center;padding:9px 2px;border:0;background:#f6f5fa;color:#151323;font-size:16px;border-radius:12px}
+#content .bookBox button,#content .bookingLink,#content .rapidBar button{padding:0 10px;min-height:42px;color:#342e45;background:#f4f3f8;border:0;border-radius:24px;font-size:14px}
+#content .bookBox .weekRow button{min-width:0;flex:1;min-height:36px;padding:0}
+#content .bookBox .weekRow button.selected{background:#804afa;color:white}
+#content .bookBox .bookSave{background:#151323;color:white}
+.bookConfirm{width:min(88vw,360px);border:none;margin:auto}
+.bookConfirm::backdrop{background:#15132380}
+.bookConfirm div button{flex:1}
+.rapidBar{margin:12px 0;gap:8px}
+.rapidBar>div{flex:1;gap:0;border-radius:22px;background:#f4f3f8}
+#content .rapidBar button{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;padding:0 5px;flex:1;white-space:nowrap}
+#content .rapidBar button+button{flex:0 0 40px;color:#786d95}
+#content .rapidBar img{width:18px;height:18px}
+#content .bookingLink{width:100%;background:white}
+@media(prefers-reduced-motion:no-preference){.bookBox,.bookConfirm[open]{animation:uiLift .26s ease-out}}
+
+/* A separate full-card button keeps sliders, search fields and actions independent. */
+:is(#home #dashboard,.homeEditor .editGrid) .dashContainer .dashFace{gap:5px;padding-block:12px}
+:is(#home #dashboard,.homeEditor .editGrid) .dashContainer .cardOpen{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;padding:0;min-height:0;border:0;background:transparent;box-shadow:none;pointer-events:auto}
+:is(#dashboard,.editGrid) .cardSummary,:is(#dashboard,.editGrid) .cardActions{position:relative;display:flex;gap:6px;align-items:center;width:100%;min-width:0}
+:is(#dashboard,.editGrid) .cardSummary{font-size:12px;line-height:1.5;color:#6d6981;white-space:pre-wrap}
+:is(#dashboard,.editGrid) .cardActions,:is(#dashboard,.editGrid) :is([data-card=nav],[data-card=ac]) .cardSummary{pointer-events:auto;z-index:2}
+:is(#home #dashboard,.homeEditor .editGrid) .cardActions button,:is(#home #dashboard,.homeEditor .editGrid) .navGo,.favStar{
+ flex:1;display:block;width:auto;min-width:0;height:36px;min-height:0;border:none;box-shadow:none;
+ text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;border-radius:20px;
+ color:#373147;font:500 13px/36px JD,sans-serif;background:#f4f4f9
+}
+:is(#home #dashboard,.homeEditor .editGrid) .cardActions button:active{background:#e8e5f4}
+:is(#home #dashboard,.homeEditor .editGrid) .cardActions .tint,:is(#home #dashboard,.homeEditor .editGrid) .navGo,#content .favStar{background:#f2edff;color:#7547e2}
+:is(#home #dashboard,.homeEditor .editGrid) .cardActions .ink{background:#181429;color:white}
+:is(#home #dashboard,.homeEditor .editGrid) .cardActions button:disabled{opacity:.48}
+:is(#home #dashboard,.homeEditor .editGrid) [data-size="12"] .cardActions button{font-size:12px;padding:0 3px}
+:is(#dashboard,.editGrid) [data-size="12"] .cardSummary{font-size:11px}
+:is(#dashboard,.editGrid) [data-card=tyre][data-size="12"] .cardSummary{font-size:10px}
+:is(#home #dashboard,.homeEditor .editGrid) [data-size="22"] .dashValue{font-size:13px}
+:is(#dashboard,.editGrid) .cardTemp{display:flex;align-items:center;gap:10px;width:100%}
+:is(#dashboard,.editGrid) .cardTemp b{font-size:16px;font-weight:500;color:#211c35}
+:is(#dashboard,.editGrid) .cardTemp input{appearance:none;flex:1;min-width:0;height:34px;padding:0;margin:0;border:none;background:linear-gradient(to right,#814bfa var(--p),#edebf5 var(--p)) center/100% 5px no-repeat}
+:is(#dashboard,.editGrid) .cardTemp input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;background:white;border:1px solid #dedce9;border-radius:50%;box-shadow:0 2px 7px #25204030}
+:is(#dashboard,.editGrid) .cardSummary input[type=search]{display:block;flex:1;min-width:0;height:36px;border:0;background:#f5f5fa;border-radius:22px;padding:0 15px;font-size:13px}
+:is(#home #dashboard,.homeEditor .editGrid) .navGo,#content .favStar{flex:0 0 60px}
+:is(#dashboard,.editGrid) .favorites{overflow-x:auto;scrollbar-width:none}
+:is(#home #dashboard,.homeEditor .editGrid) .favorites button{flex:none;max-width:140px;padding-inline:14px}
+:is(#dashboard,.editGrid) .miniMap{position:absolute;inset:0;background:linear-gradient(130deg,#fff,#ebf1fc);overflow:hidden}
+:is(#dashboard,.editGrid) .tileBase{position:absolute;inset:0;filter:saturate(.38) brightness(1.02);opacity:.8;mask-image:linear-gradient(to right,transparent 10%,#000 68%);-webkit-mask-image:linear-gradient(to right,transparent 10%,#000 68%)}
+:is(#dashboard,.editGrid) .miniMap:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#fff 2%,#fff9 24%,transparent 62%)}
+:is(#home #dashboard,.homeEditor .editGrid) .miniMap .tileBase img{width:256px;height:256px;position:absolute;max-width:none;object-fit:fill}
+:is(#home #dashboard,.homeEditor .editGrid) .miniMap .tilePin{position:absolute;left:73%;top:41%;width:64px;height:auto;z-index:1}
+:is(#dashboard,.editGrid) .miniMap small{position:absolute;top:5px;right:9px;font-size:9px;color:#58556b;z-index:1}
+:is(#dashboard,.editGrid) .dashHead{position:relative}
+:is(#home #dashboard,.homeEditor .editGrid) [data-card=location][data-size="22"] .dashLabels{flex-direction:column;align-items:start}
+:is(#home #dashboard,.homeEditor .editGrid) [data-card=location] .cardSummary{font-size:14px;color:#352f45}
+#home #shortcuts :is(.guardOn,.keyOnline) i:not(.feedback){filter:none;opacity:1;background-color:transparent;background-size:32px}
+#home #shortcuts [data-key=guard] i:not(.feedback){background-size:32px}
+:is(#home #dashboard,.homeEditor .editGrid) .dashContainer[data-card=guard] .dashHead img{width:36px;height:36px}
+
+:is(#home #dashboard,.homeEditor .editGrid) [data-card=ac][data-size="22"] .cardActions button:nth-child(-n+2){flex:1.55}
+:is(#home #dashboard,.homeEditor .editGrid) [data-card=ac][data-size="22"] .cardActions button{padding-inline:3px}
+:is(#dashboard,.editGrid) .cardSummary{max-height:36px;overflow:hidden;overflow-wrap:anywhere}
+:is(#dashboard,.editGrid) [data-size="12"] .cardSummary{max-height:33px}
+:is(#home #dashboard,.homeEditor .editGrid) [data-card=location] .cardActions button{padding:0 3px}
+:is(#dashboard,.editGrid) [data-card=ac] .cardSummary,:is(#dashboard,.editGrid) [data-card=nav] .cardSummary{overflow:visible}
+@media(max-width:359px){
+ :is(#home #dashboard,.homeEditor .editGrid) .cardActions button{font-size:12px}
+ :is(#home #dashboard,.homeEditor .editGrid) [data-size="12"] .cardActions button{font-size:11px}
+ :is(:is(#dashboard,.editGrid),.editGrid) .cardActions{gap:4px}
+}
+
+.homeEditor .editGrid .dashFace,.homeEditor .editGrid .dashFace *{pointer-events:none!important}
+.homeEditor .editGrid .dashTile[aria-pressed=true]{outline:2px solid #824dfc;outline-offset:-2px}
+
+#shade[data-panel=camera] .sectionTitle{position:relative;display:flex;align-items:center;color:#181529;background:#fff;width:100%;height:58px;flex:none}
+#shade[data-panel=camera] #sheetTitle{text-shadow:none}
+#shade[data-panel=camera] #sheetTitle:after{border-color:#191527;box-shadow:22px 0 #191527}
+#shade[data-panel=camera] #close{color:#181529;filter:brightness(.22)}
+#shade[data-panel=camera] .rtcScreen{padding:0}
+#content .rtcScreen .watchWide{position:absolute;top:10px;right:12px;z-index:5;font-size:13px;color:white;background:#131122a8;border:1px solid #ffffff4d;border-radius:22px;padding:7px 14px;min-height:34px;pointer-events:auto}
+body.wideWatch #shade[data-panel=camera] .sheet{position:fixed;inset:0;height:100%;width:100%;max-height:none;border-radius:0}
+body.wideWatch #shade[data-panel=camera] #content>:not(.rtcScreen){display:none}
+body.wideWatch #shade[data-panel=camera] #content{padding:0;margin:0;display:block}
+body.wideWatch #shade[data-panel=camera] .rtcScreen{height:100dvh}
+#shade[data-panel=guard] .driveView{padding-top:1vh;background:radial-gradient(ellipse at 50% 67%,#ded5fc,transparent 70%)}
+#shade[data-panel=guard].watching .driveView:is(:before,:after){content:'';position:absolute;top:41%;left:4%;width:92%;height:51%;border-radius:50%;border:1px solid #895dff77;background:radial-gradient(ellipse,transparent 59%,#8752fe32 69%,transparent 71%);animation:guardPulse 2.9s ease-out infinite}
+#shade[data-panel=guard].watching .driveView:after{animation-delay:-1.45s;z-index:0}
+#shade[data-panel=guard] .driveView .stage{position:relative;z-index:1}
+@keyframes guardPulse{from{opacity:0;transform:scale(.4)}28%{opacity:1}to{opacity:0;transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){#shade[data-panel=guard].watching .driveView:is(:before,:after){animation:none}}
+
+nav button:is([data-go=home],[data-go=me]) i{background:none!important;width:27px;height:27px;margin:2px}
+nav button .tabArt svg{display:block;width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.75}
+nav button.on .tabArt{color:#804aff}
+
+#launchScreen{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(ellipse at 50% 30%,white,#f0effa);z-index:9999;pointer-events:none;animation:launchFade 1s both}
+#launchScreen img{width:78px;height:78px;animation:launchLogo .78s cubic-bezier(.2,.7,.1,1) both}
+#launchScreen strong{font:500 25px JD,sans-serif;letter-spacing:3px}
+#launchScreen span{font:12px monospace;color:#7954ef;letter-spacing:6px;margin-left:6px}
+@keyframes launchLogo{from{opacity:.1;transform:translateY(9px) scale(.84)}to{opacity:1;transform:none}}
+@keyframes launchFade{0%,75%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}
+#me .modelConfig{background:white;padding:17px 20px;border-radius:20px;width:100%;margin:12px 0}
+#me .modelConfig small{margin-left:auto;color:#74738a}
+:is(#dashboard,.editGrid) .dashHead:has(.cardPower){z-index:3;pointer-events:none}
+:is(#dashboard,.editGrid) .cardPower{margin-right:6px;background:none;display:grid;place-items:center;position:relative;z-index:4;pointer-events:auto;flex:none;min-height:34px;width:34px;padding:0;border:0}
+:is(#dashboard,.editGrid) .cardPower[aria-pressed=true] img{filter:invert(43%) sepia(85%) saturate(3400%) hue-rotate(234deg)}
+:is(#dashboard,.editGrid) [data-card=ac][data-size="11"] .dashValue{font-size:11px}
+:is(#dashboard,.editGrid) [data-card=windowSet] .cardSummary,:is(#dashboard,.editGrid) [data-card=key] .cardSummary{pointer-events:auto;z-index:2}
+:is(#dashboard,.editGrid) .dashFace button.cardKeySwitch{display:block!important;box-sizing:border-box;position:relative;border-radius:24px!important;min-width:42px!important;max-height:24px!important;background:#d1d1de;width:42px;min-height:24px;height:24px;margin-left:auto;flex:none;padding:2px;border:0}
+:is(#dashboard,.editGrid) button.cardKeySwitch:after{content:'';position:absolute;top:2px;left:2px;display:block;background:white;width:20px;height:20px;border-radius:50%;transition:transform .2s}
+:is(#dashboard,.editGrid) .dashFace button.cardKeySwitch[aria-checked=true]{background:#824dfc}
+:is(#dashboard,.editGrid) button.cardKeySwitch[aria-checked=true]:after{transform:translateX(18px)}
+:is(#dashboard,.editGrid) [data-size="12"] .cardKeySwitch{transform:scale(.85);transform-origin:right}
+:is(#dashboard,.editGrid) .wheelMetrics{display:grid;grid-template-columns:1fr 1fr;gap:1px 5px;font-size:12px;line-height:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:359px){:is(#dashboard,.editGrid) .wheelMetrics{font-size:10px}}
+
+
+#home #editHome{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;min-height:34px;padding:0 16px;font-size:13px;line-height:1;white-space:nowrap}
+#home #editHome svg{display:block;flex:0 0 15px;width:15px;height:15px;margin:0}
+.homeEditor .boardScroll{padding-inline:16px;overflow-anchor:none}
+.homeEditor .editGrid{gap:18px 14px}
+ .homeEditor .editGrid{position:relative}
+.homeEditor .editGrid .dashTile.sizing{outline:none;box-shadow:none}
+.homeEditor .sizing .sizeGrip{opacity:0}
+.resizeOutline,.resizeGuide{position:absolute;pointer-events:none;box-sizing:border-box;border-radius:20px;transform-origin:0 0}
+.resizeGuide{z-index:6;border:1.5px dashed #8758f7;background:#8651fa0b;transition:top .14s,left .14s,width .14s,height .14s}
+.resizeOutline{z-index:7;display:grid;place-items:center;border:2px solid #8251ff;background:#8651fa18;box-shadow:0 0 0 2px #ffffffa0;transition:background .12s,box-shadow .14s}
+.resizeOutline.snapped{background:#8651fa29;box-shadow:0 0 0 3px #8651fa1c,0 4px 12px #7140d324}
+.resizeOutline span{background:#7141e8;color:white;font:500 13px/26px sans-serif;padding:0 12px;border-radius:15px;box-shadow:0 2px 8px #4c258431}
+@media(prefers-reduced-motion:reduce){.resizeOutline,.resizeGuide{transition:none}}
+.homeEditor .dashLibrary .boardHint{margin-bottom:6px}
+#me #check{justify-content:flex-start;text-align:left}
+#check i:last-child{margin-left:auto}
+.homeEditor .quickTile b{left:auto;right:4px}
+.homeEditor .editGrid .dashTile{position:relative;overflow:visible}
+.homeEditor .dashTile>.dashFace{border-radius:inherit;overflow:hidden}
+.dashLibrary>.editGrid{grid-column:1/-1}
+.homeEditor .addCard span{margin-right:0}
+.homeEditor .cardBadge,.homeEditor .sizeGrip{position:absolute;display:grid;place-items:center;right:6px;top:6px;transform:translate(50%,-50%);width:20px;height:20px;border-radius:50%;background:#e4e5eb;color:#292636;font:17px/1 sans-serif;z-index:3;box-shadow:0 1px 4px #14112215}
+.homeEditor .addCard .cardBadge{color:white;background:#7f50fa}
+.homeEditor .sizeGrip{top:auto;bottom:6px;transform:translate(50%,50%);background:white;touch-action:none;cursor:nwse-resize;width:24px;height:24px}
+.sizeGrip svg{width:21px;fill:#383641}
+.cardBadge:before,.sizeGrip:before{content:'';position:absolute;inset:-6px}
+.wheelWarm:not([hidden]){position:absolute;z-index:2;left:20%;top:12%;width:20%;height:9%;box-sizing:border-box;border:2px solid #ff6844;border-radius:50%;box-shadow:0 0 9px #ff532d,inset 0 0 7px #ff431b;background:#ff49253d;pointer-events:none}
+#content .rapidBar{display:grid;grid-template-columns:1fr .54fr 1fr;gap:4px}
+#content .rapidBar button{padding:0 2px;gap:2px}
+#content .rapidBar button+button{flex-basis:32px}
+#content .rapidBar button[aria-pressed=true]{background:#e9e1ff;color:#683cdb}
+@media(max-width:370px){#content .rapidBar img{display:none}}
+#simoJobs{background:white;border-radius:16px;padding:14px;color:#221b36;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-left:3px solid #8251ff}
+#simoJobs button{white-space:nowrap;background:#f3efff;color:#713cdc;border-radius:22px;padding:9px;font-size:13px}
+
+.energyHistory{display:grid;gap:1px;margin:12px 0;background:#ecebf3;overflow:hidden;border-radius:20px}
+.energyHistory>div{background:white;display:grid;padding:15px 20px;gap:5px}
+.energyHistory small{color:#77738a;font-size:12px}
+.energyHistory strong{font-size:17px;font-weight:500;color:#191627;white-space:pre-line}

@@ -1,0 +1,13 @@
+<resources>
+    <style name="JyDialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowAnimationStyle">@style/JyDialogMotion</item>
+        <item name="android:windowBackground">@drawable/jy_dialog_surface</item>
+        <item name="android:colorAccent">#804BFA</item>
+        <item name="android:textColorPrimary">#141223</item>
+        <item name="android:textColorSecondary">#656277</item>
+    </style>
+    <style name="JyDialogMotion">
+        <item name="android:windowEnterAnimation">@anim/jy_dialog_in</item>
+        <item name="android:windowExitAnimation">@anim/jy_dialog_out</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "jiyue-car-control-demo",
+  "private": true,
+  "scripts": { "test": "node test/demo.cjs" },
+  "devDependencies": { "playwright-core": "1.66.0" }
+}

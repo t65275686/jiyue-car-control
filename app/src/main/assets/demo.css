@@ -1,0 +1,16 @@
+.demoVehicle{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:inherit;z-index:1}
+.demoVehicle svg{display:block;width:min(88vw,480px);height:auto}
+.demoVehicle small{font-size:12px;opacity:.88}
+#stage .floor,#stage .shadow,#stage #car,#stage canvas,#loadText,#retryModel,#expand,#launchScreen img,#modelConfig,#login{display:none!important}
+.demoGlyph{display:inline-grid!important;place-items:center;font-size:21px;color:inherit;width:30px;min-width:26px;height:30px;font-weight:400}
+#shortcuts .demoGlyph{font-size:25px;background:none!important;mask:none!important}
+#home #shortcuts button i.demoGlyph:before,#home #shortcuts button i.demoGlyph:after{display:none}
+
+.demoVehicle small{color:#eeedff}
+.demoSimo{font:700 15px/36px sans-serif;color:#7544db;letter-spacing:.02em}
+.demoGlyph svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+#shortcuts button i.demoGlyph{font-style:normal}
+.dashTile .demoGlyph{color:#38344b;margin:0!important}
+
+#dashboard .demoGlyph svg,.editGrid .demoGlyph svg{width:25px;height:25px;stroke:#38344b;display:block;fill:none}
+#dashboard .cardPower[aria-pressed=true] svg{stroke:#8149fa}

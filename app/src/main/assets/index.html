@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stock.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="simo.css"><link rel="stylesheet" href="official.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="demo.css"><title>极越车控 · 离线演示</title></head>
+<body><div id="launchScreen" aria-hidden="true"><img src="stock/ic_about_jidu_logo.png" alt=""><strong>极越车控</strong><span>SIMO</span></div>
+<main id="home">
+ <header><div><button class="title" data-go="me"><span id="name">极越 07</span><i data-i="down"></i></button><div class="status"><b id="dot"></b><span id="status">等待登录</span></div></div>
+ <button class="round" id="refresh" aria-label="刷新车况" data-i="sync"></button></header>
+ <section class="energy"><div><strong id="km">—</strong><span class="unit">km<small id="norm">续航</small></span></div><div class="soc"><div class="cell"><b id="bar"></b></div><span id="soc">—%</span></div></section>
+ <div id="studio">
+  <div class="stage loading" id="stage">
+    <div class="demoVehicle"><svg viewBox="0 0 360 142" aria-label="车辆示意图">
+ <defs><linearGradient id="paint" x2="0" y2="1"><stop stop-color="#91cbc9"/><stop offset=".65" stop-color="#29878b"/><stop offset=".7" stop-color="#16515c"/><stop offset="1" stop-color="#0d343e"/></linearGradient></defs>
+ <ellipse cx="180" cy="119" rx="147" ry="7" fill="#212039" opacity=".16"/>
+ <path fill="url(#paint)" d="M20 97L26 78Q31 72 92 62L138 35Q150 28 206 30Q235 31 286 59L326 64L336 93L329 110L29 110Z"/>
+ <path fill="#24273b" d="M107 62L145 38L178 36L173 60ZM184 36Q226 32 270 57L182 60Z"/>
+ <path stroke="#86d9d6" fill="none" d="M49 80L317 67M110 102H247"/>
+ <path stroke="#fff" stroke-width="4" d="M28 81L59 78"/><path stroke="#ff564d" stroke-width="4" d="M305 72H328"/>
+ <g fill="#dddfe8" stroke="#252534" stroke-width="9"><circle cx="77" cy="101" r="19"/><circle cx="278" cy="101" r="19"/></g>
+ </svg><small>离线演示 · 不连接真实车辆</small></div><div class="floor"></div><div class="shadow"></div>
+    <div id="aura"></div><div id="flow"></div><div id="flurry" hidden></div><canvas id="precip"></canvas>
+    <img id="car" hidden alt="极越车辆示意图">
+    <div id="roadLight" aria-hidden="true"><i></i><i></i><i></i></div><div id="arrival" hidden></div><canvas id="model" aria-label="车辆三维模型，左右拖动旋转"></canvas>
+    <div class="gallery-bar"><button id="leave" data-i="close" aria-label="返回爱车"></button><strong id="modelName">极越 07</strong><button id="reset" data-i="reset" aria-label="恢复视角"></button></div>
+  </div>
+  <div class="viewTools">
+    <button id="expand" hidden><span class="paintDot"></span> 自定义外观</button>
+    <small id="loadText">加载车型中…</small>
+    <button id="retryModel" hidden>重新加载</button>
+  </div>
+  <div id="bodyHint"></div>
+  <div id="viewerBar" data-tab="paint">
+   <div class="customTabs"><button data-custom="paint">车漆</button><button data-custom="trim">内饰</button><button data-custom="wheel">轮毂</button><button data-custom="caliper">卡钳</button><button data-custom="plate">车牌</button><button data-custom="motion">动作</button></div>
+   <div class="kitOptions" id="trimOptions"><button data-trim="auto">随车</button><button data-trim="0">浅色</button><button data-trim="1">黑色</button><button data-trim="2">紫色</button></div>
+   <div class="kitOptions" id="rimOptions"><button data-rim="a"></button><button data-rim="b"></button><button data-rim="s"></button></div>
+   <div id="wheelFinishes"></div>
+   <div id="plateOptions">
+    <div class="plateViews"><button id="plateFront">前牌</button><button id="plateRear">后牌</button><button id="plateClear">清空</button></div>
+    <input id="plateNumber" aria-label="新能源车牌号" autocomplete="off" autocapitalize="characters" maxlength="12" spellcheck="false" placeholder="输入车牌号">
+    <p id="plateHelp"></p>
+   </div>
+   <div id="modeHint"></div>
+   <div id="viewChips"><button data-view="front">前视</button><button data-view="side">侧视</button><button data-view="back">后视</button><button id="lamps"><i data-i="light"></i>车灯</button></div>
+   <div id="parts" hidden>
+    <button data-part="fl">左前门</button><button data-part="fr">右前门</button><button data-part="rl">左后门</button><button data-part="rr">右后门</button>
+    <button data-part="rear" id="hatch">尾门</button><button data-part="hood">前盖</button><button data-part="ml,mr">后视镜</button><button data-part="wfl,wfr,wrl,wrr">四窗</button>
+    <button data-part="wing">尾翼</button><button data-part="port">充电口</button>
+   </div>
+   <div id="paintStudio"><div class="spectrum"><canvas id="paintWheel" width="256" height="256" aria-label="车漆色盘"></canvas><i id="paintThumb"></i></div>
+    <div class="tone"><div>车漆明暗 <span id="paintPct"></span></div><input id="paintLevel" aria-label="车漆明暗" type="range" min="0" max="100" value="85"><div id="paintName"></div></div></div>
+    <div id="paints"></div>
+   <div class="paintActions"><button id="factoryPaint">恢复车辆配置</button><button id="savePaint">保存外观</button></div>
+  </div>
+ </div>
+ <div id="fxState" hidden></div>
+ <section id="shortcuts" aria-label="快捷车控"></section>
+ <div class="pad">
+ <button id="connect" class="connect" data-go="me"><i data-i="wifi"></i><span><strong id="cta">登录极越账号</strong><small id="hint">使用极越账号登录</small></span><i data-i="right"></i></button>
+ <p id="warning" hidden></p>
+ <div id="dashboard" class="boardGrid">
+ <section class="tiles">
+ <button class="acCard" data-open="ac"><strong id="inside">—°</strong><small>车内温度</small><span id="temp">调节空调</span><img src="stock/ui_power.svg" alt=""></button>
+ <button data-open="guard"><img src="stock/ui_guard.svg" alt=""><span><strong>哨兵模式</strong><small id="guardStatus">未同步</small></span></button>
+ <button data-open="battery"><img src="stock/ui_energy.svg" alt=""><span><strong>能量中心</strong><small id="estimated">续航与电量</small></span></button>
+ </section>
+ <section class="card officialEntry" aria-label="常用入口">
+  <button data-open="nav"><img src="stock/ic_vehicle_owner_menu_location.webp" alt=""><small>发送导航</small></button>
+  <button data-open="location"><img src="stock/ui_location.svg" alt=""><small>车辆位置</small></button>
+  <button data-open="key"><img src="stock/ui_phone.svg" alt=""><small>钥匙管理</small></button>
+  <button data-open="park"><img src="stock/ui_park.svg" alt=""><small>泊车助手</small></button>
+ </section>
+ <section class="card tools">
+ <button data-open="tyre"><i class="tyreIcon"></i>胎压监测<small id="pressure">查看四轮胎压</small></button>
+ <button data-open="trips"><img src="stock/ui_trip.svg" alt="">我的旅程<small id="tripHint">里程与记录</small></button>
+ <button data-open="scenes"><img src="stock/ui_layers.svg" alt="">场景助手<small id="sceneStatus">车机联动</small></button>
+ <button data-open="find"><img src="stock/ic_poc_vehicle_control_horn.webp" alt="">寻车<small>鸣笛闪灯</small></button>
+ <button data-open="camera"><img src="stock/ui_camera.svg" alt="">远程看车<small id="watchHint">手机直连</small></button>
+ <button data-open="weather"><img src="stock/ui_weather.svg" alt="">天气效果<small id="weatherStatus">未开启</small></button>
+ </section>
+ <section class="card">
+ <button data-open="windowSet"></button>
+ <button class="sectionTitle" data-open="info">车辆状态<i data-i="right"></i></button>
+ <div class="columns" id="security"></div>
+ </section>
+ 
+ </div>
+ <button id="editHome"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4H4v16h16v-8"/><path d="M9 12L19 2l3 3-10 10-4 1zM17 4l3 3"/></svg>编辑首页</button>
+ <p class="foot" id="stamp">车辆数据将在连接后显示</p>
+ </div>
+</main>
+<main id="ai" hidden>
+ <div id="simoMini"><b>SIMO</b><button id="simoExpand">展开 ↗</button><button id="simoDismiss" aria-label="关闭浮窗">×</button></div>
+ <header class="simoHead"><h1>SIMO</h1><div><button id="simoNew" aria-label="新对话">新对话</button><button id="simoSound" aria-label="语音播报">声音开</button></div></header>
+ <div class="simoSpace">
+  <button id="simoOrb" data-phase="rest" aria-label="按住对 SIMO 说话"><strong class="demoSimo">SIMO</strong><span class="simoWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+  <strong id="simoHeadline">今天，想让我做什么？</strong>
+  <small id="simoLink">按住晶体或底部按钮说话</small>
+ </div>
+ <div class="simoBody">
+  <form id="simoForm"><input id="simoText" aria-label="对 SIMO 说" maxlength="500" placeholder="输入指令，或按住说话" autocomplete="off"><button aria-label="发送" type="submit">↑</button></form>
+  <div id="simoChips"></div>
+  <section id="simoThread" aria-live="polite"></section>
+  <section id="simoAnswer" aria-live="polite" hidden></section>
+  <section id="simoBuilder" hidden></section>
+  <div class="simoRow"><h2>预约出行</h2><button id="simoReload">刷新</button><button id="simoAdd">管理预约</button></div>
+  <div id="simoJobs"></div>
+  <span hidden id="brief"></span>
+ </div>
+</main>
+<main id="me" hidden>
+ <h1 data-tag="/ME">我的</h1>
+ <div class="pad">
+ <section class="card user"><i data-i="user"></i><div><strong id="account">车主账号</strong><small id="accountTip">手机直接登录极越账号</small></div>
+ <button id="login">登录</button></section>
+ <button class="line modelConfig" id="modelConfig"><i data-i="help"></i>API 设置<small>DeepSeek · 豆包</small><i data-i="right"></i></button>
+ <div id="connectionError" hidden></div>
+ <div id="garage" class="card" hidden><div class="sectionTitle">我的车辆</div><div id="list"></div></div>
+ <div class="card settingRows">
+
+ <button class="line" id="check"><i data-i="sync"></i>检查连接与车况<i data-i="right"></i></button>
+  <button class="line" data-open="about"><i data-i="help"></i>关于极越车控<small>0.43.1</small><i data-i="right"></i></button></div>
+ </div>
+</main>
+<nav>
+ <button data-go="home" class="on"><i class="tabArt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 12l2.4-5.2Q7 5.5 9 5.5h6q2 0 2.6 1.3L20 12l1 2v5h-3v-1.6H6V19H3v-5z M3 10l5 3h8l5-3" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></i>爱车</button>
+ <button data-go="ai" aria-label="AI · SIMO"><strong class="demoSimo">SIMO</strong></button>
+ <button data-go="me"><i class="tabArt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 7.5a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M4 20v-1c0-3.5 3.2-5.2 8-5.2s8 1.7 8 5.2v1z" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></i>我的</button>
+</nav>
+<div id="shade" hidden><section class="sheet"><div class="handle"></div>
+ <div class="sectionTitle"><span id="sheetTitle"></span><button aria-label="关闭" id="close" data-i="close"></button></div>
+ <div id="content"></div></section></div>
+<div id="tip" role="status" hidden></div>
+<script src="demo.js"></script><script src="journey.js"></script><script src="dashboard.js"></script><script src="cabin.js"></script><script src="app.js"></script><script src="official.js"></script><script src="simo.js"></script>
+</body></html>
